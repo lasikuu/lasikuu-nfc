@@ -4,19 +4,25 @@ import { launchChromium, openPage, startStaticServer } from './browser.mjs';
 import { compositeOver, contrastRatio, effectiveBackground, parseCssColour, relativeLuminance } from './colour.mjs';
 import { loadHtml } from './document.mjs';
 import {
+  FIRST_SCREEN_HEIGHT,
+  FIRST_SCREEN_WIDTH,
+  FONT_FILES,
+  GLOBAL_HEADERS,
   LARGE_TEXT_PX,
-  MIN_CODE_FONT_PX,
   MIN_CONTRAST,
   MIN_LARGE_TEXT_CONTRAST,
   MIN_TARGET_PX,
+  VCARD_HREF,
   VIEWPORT_WIDTHS,
+  WOFF2_CONTENT_TYPE,
+  WORDMARK_LETTERS,
 } from './spec.mjs';
 
 const PAGES = { 'index.html': '/', '404.html': '/nope' };
 const LAYOUT_EPSILON_PX = 0.01;
 const CHANNEL_TOLERANCE = 2;
 
-async function measurePage({ wordmarkSelector, family }) {
+async function measurePage({ wordmarkSelector, family, vcardHref }) {
   const describeElement = (el) => {
     const id = el.id ? `#${el.id}` : '';
     const cls = el.classList.length ? `.${[...el.classList].join('.')}` : '';
@@ -40,6 +46,7 @@ async function measurePage({ wordmarkSelector, family }) {
         ? [...node.childNodes].map(renderedText).join('')
         : '';
 
+  document.body.getBoundingClientRect();
   await document.fonts.ready;
 
   const textElements = [];
@@ -61,9 +68,10 @@ async function measurePage({ wordmarkSelector, family }) {
     });
   }
 
-  const pre = document.querySelector('pre');
-  const code = pre?.querySelector('code');
-  const preStyle = pre ? getComputedStyle(pre) : null;
+  const saveContact = [...document.querySelectorAll('a')].find(
+    (el) => el.getAttribute('href') === vcardHref && collapse(el.textContent).includes('Save contact'),
+  );
+  const saveContactBottom = saveContact ? saveContact.getBoundingClientRect().bottom + window.scrollY : null;
 
   const wordmarkElements = wordmarkSelector ? [...document.querySelectorAll(wordmarkSelector)] : [];
   const familyNeedle = family ? family.toLowerCase() : null;
@@ -100,14 +108,7 @@ async function measurePage({ wordmarkSelector, family }) {
       return { label: `${describeElement(el)} "${collapse(el.textContent).slice(0, 30)}"`, width: rect.width, height: rect.height };
     }),
     textElements,
-    pre: pre && {
-      overflowX: preStyle.overflowX,
-      whiteSpace: preStyle.whiteSpace,
-      fontSize: parseFloat(preStyle.fontSize),
-      codeFontSize: code ? parseFloat(getComputedStyle(code).fontSize) : null,
-      backgrounds: backgroundChain(pre),
-    },
-    pageBackgrounds: [getComputedStyle(document.body).backgroundColor, getComputedStyle(document.documentElement).backgroundColor],
+    saveContactBottom,
     wordmark: {
       matched: wordmarkElements.map((el) => ({ label: describeElement(el), text: el.textContent.trim() })),
       familyUsersOutsideWordmark,
@@ -117,15 +118,26 @@ async function measurePage({ wordmarkSelector, family }) {
   };
 }
 
+async function measureMotion() {
+  document.body.getBoundingClientRect();
+  await document.fonts.ready;
+  return {
+    reduceMatches: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    animations: document.getAnimations().map((animation) => animation.animationName ?? animation.transitionProperty ?? 'unnamed'),
+  };
+}
+
 function wordmarkInfo(name) {
   const doc = loadHtml(name);
-  const face = doc.rules.find((rule) => rule.atRule === 'font-face');
-  if (!face) return {};
+  const face = doc.rules.find(
+    (rule) => rule.atRule === 'font-face' && rule.declarations.some((d) => /data:/i.test(d.value)),
+  );
+  if (!face) return { vcardHref: VCARD_HREF };
   const family = face.declarations.find((d) => d.property === 'font-family')?.value.replace(/^["']|["']$/g, '');
   const user = doc.rules.find(
     (rule) => !rule.atRule && rule.declarations.some((d) => d.value.toLowerCase().includes(family.toLowerCase())),
   );
-  return { family, wordmarkSelector: user?.selector };
+  return { family, wordmarkSelector: user?.selector, vcardHref: VCARD_HREF };
 }
 
 describe('rendering in headless Chromium with mobile emulation', () => {
@@ -150,14 +162,15 @@ describe('rendering in headless Chromium with mobile emulation', () => {
     assert.deepEqual(failures, [], 'cleanup failed');
   });
 
-  async function visit(name, width) {
-    const key = `${name}@${width}`;
+  async function visit(name, width, { reducedMotion = false } = {}) {
+    const key = `${name}@${width}${reducedMotion ? ':reduced-motion' : ''}`;
     if (!measurements.has(key)) {
       measurements.set(
         key,
         (async () => {
-          const page = await openPage(browser, `${server.origin}${PAGES[name]}`, { width });
+          const page = await openPage(browser, `${server.origin}${PAGES[name]}`, { width, reducedMotion });
           try {
+            if (reducedMotion) return await page.evaluate(measureMotion);
             const measured = await page.evaluate(measurePage, wordmarkInfo(name));
             return { ...measured, requests: page.requests, failures: page.failures, issues: page.issues, consoleErrors: page.consoleErrors };
           } finally {
@@ -216,78 +229,83 @@ describe('rendering in headless Chromium with mobile emulation', () => {
           }
           assert.deepEqual(offenders, []);
         });
+
+        test('every font face in document.fonts is loaded, with no failed requests or CSP violations', async () => {
+          const measured = await visit(name, width);
+          const declared = loadHtml(name).rules.filter((rule) => rule.atRule === 'font-face').length;
+          assert.equal(measured.fonts.length, declared, `document.fonts: ${JSON.stringify(measured.fonts)}`);
+          assert.deepEqual(
+            measured.fonts.filter((face) => face.status !== 'loaded'),
+            [],
+            'faces that did not reach status loaded',
+          );
+          const fetched = measured.requests.filter((url) => !url.startsWith('data:'));
+          const allowed = new Set([
+            `${server.origin}${PAGES[name]}`,
+            `${server.origin}/favicon.svg`,
+            ...FONT_FILES.map((font) => `${server.origin}/${font}`),
+          ]);
+          assert.deepEqual(fetched.filter((url) => !allowed.has(url)), []);
+          assert.deepEqual(measured.failures, []);
+          assert.deepEqual(
+            measured.issues.filter((issue) => issue.code === 'ContentSecurityPolicyIssue'),
+            [],
+          );
+          const documentUrl = `${server.origin}${PAGES[name]}`;
+          assert.deepEqual(
+            measured.consoleErrors.filter((entry) => entry.url !== documentUrl),
+            [],
+          );
+        });
+
+        test('no animation runs with prefers-reduced-motion: reduce', async () => {
+          const measured = await visit(name, width, { reducedMotion: true });
+          assert.equal(measured.reduceMatches, true, 'prefers-reduced-motion: reduce was not emulated');
+          assert.deepEqual(measured.animations, [], 'document.getAnimations() is not empty');
+        });
       });
     }
   }
 
-  for (const width of VIEWPORT_WIDTHS) {
-    describe(`index.html Go snippet at ${width}px (criterion 19)`, () => {
-      test('the <pre> scrolls inside itself and does not wrap', async () => {
-        const { pre } = await visit('index.html', width);
-        assert.ok(pre, 'no <pre> element');
-        assert.ok(['auto', 'scroll'].includes(pre.overflowX), `computed overflow-x is ${pre.overflowX}`);
-        assert.equal(pre.whiteSpace, 'pre', `computed white-space is ${pre.whiteSpace}`);
-      });
-
-      test('its monospace size is at least 13px', async () => {
-        const { pre } = await visit('index.html', width);
-        assert.ok(pre, 'no <pre> element');
-        assert.ok(pre.fontSize >= MIN_CODE_FONT_PX, `<pre> font-size ${pre.fontSize}px`);
-        assert.ok(pre.codeFontSize >= MIN_CODE_FONT_PX, `<code> font-size ${pre.codeFontSize}px`);
-      });
-    });
-  }
-
-  describe('index.html design checks in the browser', () => {
-    test('the card-back panel is darker than the page background', async () => {
-      const { pre, pageBackgrounds } = await visit('index.html', 390);
-      assert.ok(pre, 'no <pre> element');
-      const panel = effectiveBackground(pre.backgrounds);
-      const page = effectiveBackground(pageBackgrounds);
-      assert.ok(panel && page, 'panel or page has no opaque background');
+  describe(`index.html at ${FIRST_SCREEN_WIDTH}x${FIRST_SCREEN_HEIGHT} (criterion 19)`, () => {
+    test('the bottom edge of the Save contact link is within the first screen', async () => {
+      const { saveContactBottom } = await visit('index.html', FIRST_SCREEN_WIDTH);
+      assert.notEqual(saveContactBottom, null, 'no link to the vCard with the text Save contact');
       assert.ok(
-        relativeLuminance(panel.rgb) < relativeLuminance(page.rgb),
-        `panel luminance ${relativeLuminance(panel.rgb).toFixed(4)} is not below page ${relativeLuminance(page.rgb).toFixed(4)}`,
+        saveContactBottom <= FIRST_SCREEN_HEIGHT,
+        `Save contact bottom edge is at ${saveContactBottom.toFixed(1)}px, below ${FIRST_SCREEN_HEIGHT}px`,
       );
-    });
-
-    test('the wordmark is the only element using the inline font, and the font decodes', async () => {
-      const { family, wordmarkSelector } = wordmarkInfo('index.html');
-      assert.ok(family, 'index.html has no @font-face');
-      assert.ok(wordmarkSelector, 'no rule references the font-family');
-      const { wordmark, fonts } = await visit('index.html', 390);
-      assert.ok(wordmark.matched.length >= 1, `selector ${wordmarkSelector} matches no element`);
-      const notWordmark = wordmark.matched.filter((m) => !/^[LASIKU]+$/.test(m.text));
-      assert.deepEqual(notWordmark, [], 'font is applied to text outside the subset LASIKU');
-      assert.deepEqual(wordmark.familyUsersOutsideWordmark, []);
-      assert.ok(fonts.length === 1 && fonts[0].status === 'loaded', `document.fonts: ${JSON.stringify(fonts)}`);
     });
   });
 
-  for (const name of Object.keys(PAGES)) {
-    describe(`${name} served with the _headers policy`, () => {
-      test('loads only its own document and the favicon, with no failures or CSP violations', async () => {
-        const measured = await visit(name, 390);
-        const fetched = measured.requests.filter((url) => !url.startsWith('data:'));
-        const allowed = new Set([`${server.origin}${PAGES[name]}`, `${server.origin}/favicon.svg`]);
-        assert.deepEqual(fetched.filter((url) => !allowed.has(url)), []);
-        assert.deepEqual(measured.failures, []);
-        assert.deepEqual(
-          measured.issues.filter((issue) => issue.code === 'ContentSecurityPolicyIssue'),
-          [],
-        );
-        const documentUrl = `${server.origin}${PAGES[name]}`;
-        assert.deepEqual(
-          measured.consoleErrors.filter((entry) => entry.url !== documentUrl),
-          [],
-        );
-      });
+  describe('index.html wordmark font in the browser', () => {
+    test('the wordmark is the only element using the inline font, and it holds only letters of LASIKU', async () => {
+      const { family, wordmarkSelector } = wordmarkInfo('index.html');
+      assert.ok(family, 'index.html has no data: @font-face');
+      assert.ok(wordmarkSelector, 'no rule references the font-family');
+      const { wordmark } = await visit('index.html', FIRST_SCREEN_WIDTH);
+      assert.ok(wordmark.matched.length >= 1, `selector ${wordmarkSelector} matches no element`);
+      const notWordmark = wordmark.matched.filter((m) => !WORDMARK_LETTERS.test(m.text));
+      assert.deepEqual(notWordmark, [], 'font is applied to text outside the subset LASIKU');
+      assert.deepEqual(wordmark.familyUsersOutsideWordmark, []);
     });
-  }
+  });
+
+  describe('static test server', () => {
+    test('serves a font file as font/woff2 with the _headers policy', async () => {
+      const response = await fetch(`${server.origin}/${FONT_FILES[0]}`);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get('content-type'), WOFF2_CONTENT_TYPE);
+      for (const [name, expected] of Object.entries(GLOBAL_HEADERS)) {
+        assert.equal(response.headers.get(name), expected, name);
+      }
+      assert.equal((await response.arrayBuffer()).byteLength > 0, true);
+    });
+  });
 
   describe('unknown paths', () => {
     test('/nope is answered with status 404 and the 404 page', async () => {
-      const measured = await visit('404.html', 390);
+      const measured = await visit('404.html', FIRST_SCREEN_WIDTH);
       assert.equal(measured.status, 404);
       assert.ok(measured.renderedText.includes('Page not found'));
     });
@@ -296,12 +314,12 @@ describe('rendering in headless Chromium with mobile emulation', () => {
   describe('test tooling agrees with the browser', () => {
     for (const name of Object.keys(PAGES)) {
       test(`${name}: parsed rendered text equals the DOM rendered text`, async () => {
-        const measured = await visit(name, 390);
+        const measured = await visit(name, FIRST_SCREEN_WIDTH);
         assert.equal(loadHtml(name).rendered, measured.renderedText);
       });
 
       test(`${name}: colour conversion matches the browser's own rasterisation`, async () => {
-        const { rasterised } = await visit(name, 390);
+        const { rasterised } = await visit(name, FIRST_SCREEN_WIDTH);
         const entries = Object.entries(rasterised);
         assert.ok(entries.length > 0, 'no colours sampled');
         const mismatches = [];

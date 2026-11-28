@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T18:00:00+09:00",
+  "title": "Design System: tap.lasikuu.jp",
+  "extensions": {
+    "colorMeta": {
+      "ink-950": { "role": "neutral", "displayName": "Deep Ink", "canonical": "oklch(0.13 0.03 262)" },
+      "ink-900": { "role": "neutral", "displayName": "Night Ink", "canonical": "oklch(0.16 0.035 260)" },
+      "ink-800": { "role": "neutral", "displayName": "Raised Ink", "canonical": "oklch(0.21 0.035 258)" },
+      "ink-700": { "role": "neutral", "displayName": "Hairline Ink", "canonical": "oklch(0.31 0.035 258)" },
+      "moon": { "role": "primary", "displayName": "Moonlight", "canonical": "oklch(0.86 0.06 245)", "tonalRamp": ["oklch(0.2 0.03 245)", "oklch(0.3 0.045 245)", "oklch(0.42 0.06 245)", "oklch(0.55 0.07 245)", "oklch(0.67 0.07 245)", "oklch(0.78 0.065 245)", "oklch(0.86 0.06 245)", "oklch(0.94 0.04 240)"] },
+      "moon-bright": { "role": "primary", "displayName": "Moonlight Bright", "canonical": "oklch(0.94 0.04 240)" },
+      "moon-dim": { "role": "primary", "displayName": "Dim Moon", "canonical": "oklch(0.55 0.1 255)" },
+      "text": { "role": "neutral", "displayName": "Moon-white Text", "canonical": "oklch(0.95 0.01 250)" },
+      "text-muted": { "role": "neutral", "displayName": "Muted Text", "canonical": "oklch(0.76 0.02 250)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name and the closing line." },
+      "headline": { "displayName": "Headline", "purpose": "The studio statement." },
+      "body": { "displayName": "Body", "purpose": "Row values and supporting copy." },
+      "label": { "displayName": "Label", "purpose": "Section headings, keys, buttons, tags, footer; tabular numerals." },
+      "reading": { "displayName": "Reading", "purpose": "Japanese ruby readings over proper nouns." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "LASIKUU only." }
+    },
+    "shadows": [
+      { "name": "moonlit-lift", "value": "0 12px 32px -14px oklch(0.86 0.06 245 / 0.6)", "purpose": "Under the primary button at rest." },
+      { "name": "moonlit-lift-hover", "value": "0 0 0 1px oklch(0.94 0.04 240) inset, 0 14px 40px -12px oklch(0.86 0.06 245 / 0.75)", "purpose": "Primary button hover, hover-capable devices only." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All state transitions and the moon's rise." },
+      { "name": "moon-rise", "value": "1.8s ease-out-expo, from translateY(1.5rem) scale(0.97) brightness(0.6)", "purpose": "The single entrance moment." },
+      { "name": "moon-breath", "value": "9s ease-in-out infinite, translateY(-8px) scale(1.012) at 50%", "purpose": "Idle motion after the rise; off under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "22rem" },
+      { "name": "column", "value": "40rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled moonlight action per screen.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"8\" cy=\"6.5\" r=\"3.25\"/><path d=\"M2 17.5c0-3.3 2.7-5.5 6-5.5 1.6 0 3 .5 4.1 1.3M15.5 11v6M12.5 14h6\"/></svg><span>Save contact</span><span class=\"ds-note\">vCard</span></a>",
+      "css": ".ds-btn-primary { display: flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0 1.25rem; border-radius: 0.3rem; background: oklch(0.86 0.06 245); color: oklch(0.13 0.03 262); font: 500 0.875rem/1 'Geist Mono', ui-monospace, Menlo, monospace; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; box-shadow: 0 12px 32px -14px oklch(0.86 0.06 245 / 0.6); transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary svg { width: 1.25rem; height: 1.25rem; } .ds-btn-primary .ds-note { margin-left: auto; color: oklch(0.21 0.035 258); text-transform: none; } .ds-btn-primary:hover { background: oklch(0.94 0.04 240); box-shadow: 0 0 0 1px oklch(0.94 0.04 240) inset, 0 14px 40px -12px oklch(0.86 0.06 245 / 0.75); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid oklch(0.94 0.04 240); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action as a hairline outline.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Write to Marko</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.25rem; border: 1px solid oklch(0.31 0.035 258); border-radius: 0.3rem; color: oklch(0.95 0.01 250); font: 500 0.8125rem/1 'Geist Mono', ui-monospace, Menlo, monospace; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: border-color 0.25s, color 0.25s; } .ds-btn-ghost:hover, .ds-btn-ghost:active { border-color: oklch(0.86 0.06 245); color: oklch(0.94 0.04 240); } .ds-btn-ghost:focus-visible { outline: 2px solid oklch(0.86 0.06 245); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ledger Row",
+      "kind": "custom",
+      "refersTo": "ledger-row",
+      "description": "A fact as a ruled row: mono key, value, arrow.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-key\">Email</span><span class=\"ds-val\">contact@lasikuu.jp</span><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M4.5 11.5 11.5 4.5M6 4.5h5.5V10\"/></svg></a>",
+      "css": ".ds-row { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; min-height: 3.5rem; border-bottom: 1px solid oklch(0.31 0.035 258); color: oklch(0.95 0.01 250); font: 400 1rem/1.6 Geist, system-ui, sans-serif; text-decoration: none; transition: border-color 0.25s; } .ds-key { font: 500 0.6875rem/1 'Geist Mono', ui-monospace, Menlo, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(0.76 0.02 250); } .ds-row svg { width: 1rem; height: 1rem; color: oklch(0.86 0.06 245); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-row:hover { border-color: oklch(0.55 0.1 255); } .ds-row:hover .ds-val { color: oklch(0.94 0.04 240); } .ds-row:hover svg { transform: translate(2px, -2px); } .ds-row:focus-visible { outline: 2px solid oklch(0.86 0.06 245); outline-offset: 3px; }"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "description": "Mono index and name on one line, rule running to the edge.",
+      "html": "<h2 class=\"ds-h2\"><span>01</span> Reach</h2>",
+      "css": ".ds-h2 { display: flex; align-items: center; gap: 0.75rem; margin: 0; font: 500 0.75rem/1 'Geist Mono', ui-monospace, Menlo, monospace; letter-spacing: 0.16em; text-transform: uppercase; color: oklch(0.95 0.01 250); } .ds-h2 span { color: oklch(0.86 0.06 245); } .ds-h2::after { content: ''; flex: 1; border-top: 1px solid oklch(0.31 0.035 258); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lunar Almanac",
+    "overview": "The page is one entry in an almanac kept at night: the lasikuu.jp world of a rendered moon treated as a precision object, deep ink, and a strict hairline-ruled grid, pushed toward a deeper blue. It speaks in the brand's voice: precise, nocturnal, quietly Nordic. Everything a visitor needs sits on a measured row; the only things that glow are the moon and the one action.\n\nEnglish leads. Japanese appears only as small readings over names, the way furigana sits over a name on a Japanese business card. The moon is not decoration: it is the brand's own rendered object, ported to static SVG and moving only once on arrival and then breathing slowly.",
+    "keyCharacteristics": [
+      "Deep navy ink ground with moonlight pooling from the top right.",
+      "The rendered moon (true terminator, maria, craters, rim glint) heads the page.",
+      "Large Geist display name; Geist Mono for every label, key, index and coordinate.",
+      "Content as a ledger: hairline rules, mono keys on the left, values on the right.",
+      "One filled moonlight button per screen; everything else is a rule or an outline.",
+      "No JavaScript: motion is CSS only and stops entirely under reduced motion."
+    ],
+    "rules": [
+      { "name": "The One Glow Rule", "body": "Only the moon and the primary button carry light. Nothing else gets a glow, a gradient fill or a coloured background.", "section": "colors" },
+      { "name": "The No Pure Values Rule", "body": "No #000, #fff, black or white anywhere; every neutral is tinted toward hue 250 to 262.", "section": "colors" },
+      { "name": "The Reading Rule", "body": "Japanese is never a second line of copy. It is a lang=\"ja\" ruby reading over a proper noun (a name, a place, an institution), small and muted.", "section": "typography" },
+      { "name": "The Wordmark Rule", "body": "Oxanium sets the word LASIKUU and nothing else.", "section": "typography" },
+      { "name": "The Ledger Rule", "body": "Every fact is a row: a mono key, a value, an optional arrow, a hairline below. Sections open with a mono index and name in one heading line whose rule runs to the right edge.", "section": "layout" }
+    ],
+    "dos": [
+      "Do keep text off the moon's lit side; reserve its full height above the name.",
+      "Do give every link and button at least 44 × 44 px, and gate hover styles behind @media (hover: hover).",
+      "Do stop every animation under prefers-reduced-motion: reduce.",
+      "Do keep Japanese as lang=\"ja\" ruby readings over proper nouns."
+    ],
+    "donts": [
+      "Don't add JavaScript; the CSP forbids it.",
+      "Don't put a small label above a heading; the section heading line carries its own index.",
+      "Don't add a second filled button to a screen, or glow to anything but the moon and the primary button.",
+      "Don't use Oxanium beyond the wordmark, or any face outside Geist, Geist Mono and the Japanese system fallback.",
+      "Don't use #000, #fff, em dashes or ! in rendered text."
+    ]
+  }
+}

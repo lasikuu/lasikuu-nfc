@@ -1,7 +1,8 @@
 # lasikuu-nfc
 
 Static contact page for NFC tags, served at `https://tap.lasikuu.jp/`. Design and acceptance criteria:
-`docs/proposals/0001-nfc-tap-contact-page.md`. Decisions: `docs/decisions/`.
+`docs/proposals/0001-nfc-tap-contact-page.md`, amended by `docs/proposals/0002-tap-page-redesign.md`.
+Decisions: `docs/decisions/`. Product context: `PRODUCT.md`; visual system: `DESIGN.md`.
 
 ## Hard rules
 
@@ -11,8 +12,10 @@ Static contact page for NFC tags, served at `https://tap.lasikuu.jp/`. Design an
   `public/_headers` enforces this in the browser.
 - No Pages Functions and no Workers.
 - No `Content-Disposition: attachment` on the vCard, so iOS Safari opens the contact import sheet.
-- The only web font is the inline Oxanium wordmark subset (ADR 0004). Everything else uses system fonts.
-- Brand: palette from `lasikuu.jp/DESIGN.md`, no `#000` or `#fff`, no em dashes and no `!` in rendered text.
+- Fonts: the inline Oxanium wordmark subset, plus Geist and Geist Mono Latin subsets in `public/fonts/` (ADR 0005).
+  No other font sources.
+- Brand: the lasikuu.jp world in deeper blue (palette in proposal 0002), no `#000` or `#fff`, no em dashes and
+  no `!` in rendered text. English is the main language; Japanese appears only as `lang="ja"` ruby readings.
 - Never put the NFC tag password or any other secret in this repository.
 
 ## Tests

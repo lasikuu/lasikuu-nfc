@@ -28,10 +28,15 @@ export function decodeUtf8Strict(buffer) {
   return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buffer);
 }
 
-export function listPublic() {
-  return readdirSync(PUBLIC_DIR)
-    .map((name) => ({ name, isFile: statSync(join(PUBLIC_DIR, name)).isFile() }))
-    .sort((a, b) => (a.name < b.name ? -1 : 1));
+export function listPublic(dir = '') {
+  const entries = [];
+  for (const name of readdirSync(join(PUBLIC_DIR, dir))) {
+    const relative = dir === '' ? name : `${dir}/${name}`;
+    const isFile = statSync(join(PUBLIC_DIR, relative)).isFile();
+    entries.push({ name: relative, isFile });
+    if (!isFile) entries.push(...listPublic(relative));
+  }
+  return entries.sort((a, b) => (a.name < b.name ? -1 : 1));
 }
 
 export function walkFiles(dir, skip = new Set(['.git', 'node_modules'])) {

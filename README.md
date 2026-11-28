@@ -1,15 +1,16 @@
 # lasikuu-nfc
 
 The page behind the NFC tag on Marko Leinikka's business-card holder: `https://tap.lasikuu.jp/`. A single
-bilingual (Japanese and English) static page with a vCard download, contact links, and the back of the paper
-card. No build step, no client JavaScript.
+static page in the lasikuu.jp design, English first with Japanese readings over names, with a vCard download,
+contact links, and a short note on the studio. No build step, no client JavaScript.
 
 ```
 public/
-  index.html            page: inline CSS, inline SVG mark, inline wordmark font
+  index.html            page: inline CSS, inline SVG mark and moon, inline wordmark font
   404.html
   marko-leinikka.vcf    vCard 3.0, CRLF line endings
   favicon.svg           the LASIKUU mark
+  fonts/                Geist 400/600/700 and Geist Mono 500, Latin subsets (ADR 0005)
   _headers              Cloudflare Pages response headers (CSP, nosniff, noindex, vCard content type)
 ```
 
@@ -58,6 +59,20 @@ pyftsubset ../branding/fonts/oxanium/Oxanium-SemiBold.ttf --text="LASIKU" --flav
 
 Then base64-encode the resulting `.woff2` into the `data:font/woff2;base64,` URI.
 
+## Text fonts
+
+`public/fonts/` holds Latin subsets of Geist and Geist Mono (SIL Open Font License, from the `branding`
+repository). Regenerate them from this repository's root:
+
+```sh
+U="U+0020-007E,U+00A0,U+00A9,U+00B0,U+00B7,U+2019,U+2192,U+2197"
+F="kern,liga,calt,tnum,case"
+pyftsubset ../branding/fonts/geist/Geist-Regular.ttf --unicodes="$U" --layout-features="$F" --flavor=woff2 --output-file=public/fonts/geist-400.woff2
+pyftsubset ../branding/fonts/geist/Geist-SemiBold.ttf --unicodes="$U" --layout-features="$F" --flavor=woff2 --output-file=public/fonts/geist-600.woff2
+pyftsubset ../branding/fonts/geist/Geist-Bold.ttf --unicodes="$U" --layout-features="$F" --flavor=woff2 --output-file=public/fonts/geist-700.woff2
+pyftsubset ../branding/fonts/geist/GeistMono-Medium.ttf --unicodes="$U" --layout-features="$F" --flavor=woff2 --output-file=public/fonts/geist-mono-500.woff2
+```
+
 ## NFC tag procedure (NFC Tools)
 
 The tag holds one URI record, `https://tap.lasikuu.jp/`, and is write-protected with a password. The password
@@ -81,10 +96,17 @@ the attempt limit (AUTHLIM) disabled, so failed guesses by strangers cannot perm
 
 ## Licence
 
-`public/favicon.svg` and the inline SVG mark in `public/index.html` are the LASIKUU logo. They are proprietary
-to LASIKUU and excluded from any open licence that may be applied to the rest of this repository.
+This repository is released under the MIT License (`LICENSE`), with three exceptions:
+
+- `public/favicon.svg` and the inline SVG mark in `public/index.html` are the LASIKUU logo. They are proprietary
+  to LASIKUU and excluded from the MIT License.
+- The inline Oxanium font subset in `public/index.html` is licensed under the SIL Open Font License 1.1 by its
+  authors, not under the MIT License.
+- The Geist and Geist Mono subsets in `public/fonts/` are licensed under the SIL Open Font License 1.1 by their
+  authors, not under the MIT License.
 
 ## Docs
 
 - `docs/proposals/0001-nfc-tap-contact-page.md`: design and acceptance criteria.
+- `docs/proposals/0002-tap-page-redesign.md`: the redesign and the criteria it replaces.
 - `docs/decisions/`: architecture decision records.

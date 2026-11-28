@@ -1,10 +1,14 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1424">
   <title>Marko Leinikka · LASIKUU</title>
   <link rel="icon" href="/favicon.svg">
+  <link rel="preload" href="/fonts/geist-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-mono-500.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
       font-family: Oxanium;
@@ -12,201 +16,358 @@
       font-display: swap;
       src: url("data:font/woff2;base64,d09GMgABAAAAAAT4ABEAAAAACdwAAAScAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbdhwqBmAAVAgWCYEREQgKgxyCYQE2AiQDHAsQAAQgBYcOByAMgSUbYghRlCzO/cm+OIjH8gyRrnlaKRRprKt7kV8Nk4OnT2f1q7ot2aJB0gIhRQPRQrzvPD4EioFVAINHc0NSuYi+NbaEJpM45SZ2E02NzEHjTtWC2nvuVc1lgiQ+jyQUDXBE8i5rLpyjpLUCLRoTJ33qmEApUF8xy9wcRgZ2Pp8fggABAKAIgoMggEdreqKjx06eTbR5xe6tRFiAr6Jv05qdW0mDugssCghplGos0JbuGBQtKhhktaxVhyNWIKptaS8oN2pHYrWtzicFutkVwuGDyHV68jegLEDMCE8xgjmmNGH8bX7ibyAAGmoOiFHgwVSLMQh6iGU4EJBGsYxgApOZxZwkgRh30u+Tp5KHk4eSXNKMoJ2qOU1Lk5zV75L++mdylgPhg7+t1pKduPez8i4Odwx/EutfyoduNx9zMR53cUV23N715dnhly42Q1GrYYOyUkRVCwviAd2Q+aLuGtCKJs/STs5MzMarXHf/VrD9mv5xHI9t1a3V2BWrL6pPmzm/1YL8pwsKuyBIkpAHgAtARP3HbGAjAGCBtbB3t/esjZza/E7L/CXl3txgtrfIX+j5Kd+aLbrOr5i/ICuycDapI0OmSXhJ5ETfuR/YR/r+FIKLcLzPnPeJsOfNw4eO+z5DriZ6l4vt3mt84t3GH9ex+ppu9WsecD5ZpRcVz8kdzGWU07tGXXY+9KMmhx/a/s7gOYu+LkvfeFT/bf6WEX06d5rctvSV9rtKz/S7c+fnuyNacDBK3G5X2ekRh/xXOfV23sHyTp1fVUPlB/OA+bfvhADDfd/NqBuq2AwM6zXs6U7d7xUBhg3rPjwwrh9Y1IoHpq1XYdmA7veVBCxPY09y02WlpTUFkWhNsvR04YDCnlp39/vVEyeCN+3VHQEUfrv9qSzLG/xb2jc/AXw03QDg08Zfb/6fn3B7j/kQcFAABC6t276DYQ0kT2qnuTqNuXqFImnNHL3BQx3jE+in9zMNAVx6YpmMi6JAGniKjlgMEHIbw7Lz3IQQhZibqEQ8hYa+vLFu8ZiiUiw6xFKLGSplKAbUynwMpaXsxYi+2oD5RPrG9y4gX+dsj+QGpZAvUAOKIG2AtwACNz1bJtRIgbsSiSBXDWw1agFSqoAZnF+r5SoajvOF2N03HIyLpLgKaqXQAJU4GmTv+aBMvKBUaIckfp6Qr5GwlRRG6CId7KU3V7yG7zalSohkgF2sEbysbUNrCM7LIiaXblxklPm5tKXdoQo4DWetF9VNPLVuEXEEWHPiVl0oa977AxqZ3wAAusOxvj5POiRLXm2y081zY1hNXSxIMnWHPWtI40S6bS1buNVRR5Jr746VMDRkdOsR7lfTwCZY3a3qzdUqTNXRX8GQko+7OTk3mDyqqUzUlKYumfL8w7vNDGG5SWBjjU2S6s1fCKg+ZB92X0q9oq+6P+vP5k+31BPfBLbclKcqbKVWSz+n3s83A3WQHW8nywJdkFpk1rsbZKPd4xzQg+4hOZI651wwDdJgG7Ux9ZA+77wkr+mHzkf6p/5t2md6Zqy5yqSZ85tFri6YNGt+9nhNVZaaBUt37W75kCRnsvYKAAAA") format("woff2");
     }
+    @font-face { font-family: Geist; font-weight: 400; font-display: swap; src: url("/fonts/geist-400.woff2") format("woff2"); }
+    @font-face { font-family: Geist; font-weight: 600; font-display: swap; src: url("/fonts/geist-600.woff2") format("woff2"); }
+    @font-face { font-family: Geist; font-weight: 700; font-display: swap; src: url("/fonts/geist-700.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 500; font-display: swap; src: url("/fonts/geist-mono-500.woff2") format("woff2"); }
 
     :root {
       color-scheme: dark;
-      --ink-900: oklch(0.17 0.018 255);
-      --ink-800: oklch(0.21 0.02 255);
-      --ink-700: oklch(0.30 0.02 255);
+      --ink-950: oklch(0.13 0.03 262);
+      --ink-900: oklch(0.16 0.035 260);
+      --ink-800: oklch(0.21 0.035 258);
+      --ink-700: oklch(0.31 0.035 258);
       --moon: oklch(0.86 0.06 245);
       --moon-bright: oklch(0.94 0.04 240);
+      --moon-dim: oklch(0.55 0.1 255);
       --text: oklch(0.95 0.01 250);
-      --text-muted: oklch(0.72 0.015 250);
+      --text-muted: oklch(0.76 0.02 250);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --gutter: clamp(1.25rem, 5vw, 2.5rem);
+      scrollbar-color: var(--ink-700) var(--ink-950);
     }
 
     * { box-sizing: border-box; }
 
-    html { -webkit-text-size-adjust: 100%; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      background: var(--ink-950);
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
 
     body {
-      max-width: 32rem;
-      margin: 0 auto;
-      padding: 1.5rem 1rem 2rem;
-      background: var(--ink-800);
+      min-height: 100dvh;
+      margin: 0;
+      background-color: var(--ink-900);
+      background-image:
+        radial-gradient(110% 50% at 78% -6%, oklch(0.34 0.07 252 / 0.5), transparent 62%),
+        linear-gradient(180deg, var(--ink-900) 30%, var(--ink-950));
       color: var(--text);
-      font: 1rem/1.6 system-ui, -apple-system, "Hiragino Sans", "Noto Sans CJK JP", Roboto, sans-serif;
-      overflow-wrap: anywhere;
+      font: 400 1rem/1.6 Geist, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      overflow-x: clip;
     }
 
-    p, h1, h2, h3, ul { margin: 0; }
+    ::selection { background: oklch(0.86 0.06 245 / 0.28); color: var(--moon-bright); }
+
+    header, main, footer {
+      max-width: 40rem;
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    p, h1, h2, ul { margin: 0; }
     ul { padding: 0; list-style: none; }
-    main, main > * + *, footer { margin-top: 2.5rem; }
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    a:focus-visible { outline: 2px solid var(--moon); outline-offset: 3px; border-radius: 2px; }
 
-    a { color: var(--moon); }
-    a:hover { color: var(--moon-bright); }
-    a:focus-visible { outline: 2px solid var(--moon-bright); outline-offset: 3px; }
-
-    .brand { display: flex; align-items: center; gap: 1rem; }
-    .brand svg { flex: none; width: 4.5rem; height: 4.5rem; }
-    .brand p { line-height: 1.3; }
-    .kana { color: var(--text-muted); letter-spacing: 0.2em; }
-    .wordmark {
-      font-family: Oxanium, sans-serif;
-      font-weight: 600;
-      font-size: clamp(1.75rem, 9vw, 2.5rem);
-      line-height: 1.1;
-      letter-spacing: 0.03em;
+    ruby { ruby-position: over; }
+    rt {
+      font: 400 0.6875rem/1.5 "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: none;
+      ruby-align: center;
     }
-    .offer { color: var(--moon); }
 
-    .person { text-align: center; }
-    .role { color: var(--text-muted); letter-spacing: 0.1em; }
-    h1 span { display: block; }
-    .name-ja { color: var(--text-muted); font-size: 1.25rem; font-weight: 400; }
-    .name-en { font-size: clamp(1.5rem, 7vw, 2rem); font-weight: 400; line-height: 1.2; }
-    .place { margin-top: 0.5rem; color: var(--text-muted); letter-spacing: 0.1em; }
-
-    .btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 3.5rem;
-      padding: 0.5rem 1rem;
-      border-radius: 0.5rem;
-      background: var(--moon);
-      color: var(--ink-900);
-      font-size: 1.125rem;
-      font-weight: 600;
-      line-height: 1.3;
-      text-decoration: none;
+    .mono, .tag, .place, .save, h2, .key, .services, .ghost, footer {
+      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
     }
-    .btn:hover { background: var(--moon-bright); color: var(--ink-900); }
-    .btn:focus-visible { outline-color: var(--text); }
 
-    .links { display: grid; gap: 0.5rem; }
-    .row {
+    .bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      min-height: 3rem;
-      padding: 0.5rem 1rem;
-      border: 1px solid var(--ink-700);
-      border-radius: 0.5rem;
-      color: var(--text);
-      text-decoration: none;
+      min-height: 4.5rem;
+      border-bottom: 1px solid var(--ink-700);
     }
-    .row:hover { border-color: var(--moon); color: var(--text); }
-    .row span { color: var(--text-muted); font-size: 0.875rem; text-align: right; }
-
-    .about { display: grid; gap: 0.25rem; text-align: center; }
-    .about .row { margin-top: 1rem; justify-content: center; }
-    .services { color: var(--moon); letter-spacing: 0.02em; }
-    .about p + p + p { margin-top: 0.75rem; }
-
-    .back {
-      padding: 1.25rem 1rem;
-      border: 1px solid var(--ink-700);
-      border-radius: 0.75rem;
-      background: var(--ink-900);
-      font-family: ui-monospace, Menlo, monospace;
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand svg { flex: none; width: 2.25rem; height: 2.25rem; }
+    .wordmark {
+      font-family: Oxanium, sans-serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1;
+      letter-spacing: 0.06em;
     }
-    .back h2 { color: var(--moon); font-size: 1.25rem; font-weight: 400; line-height: 1.5; }
-    .back h2 + p { margin-top: 0.75rem; color: var(--moon); font-size: 1.25rem; }
-    .back h3 { margin-top: 2rem; color: var(--moon); font-size: 1.125rem; font-weight: 400; }
-    pre {
-      margin: 1.5rem 0 0;
-      padding-bottom: 0.5rem;
-      overflow-x: auto;
-      font-family: inherit;
+    .tag {
+      font-size: 0.6875rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    .hero { position: relative; padding-top: calc(clamp(0.75rem, 4vw, 1.75rem) + clamp(13rem, 62vw, 18.5rem) - 0.25rem); }
+    .sky {
+      position: absolute;
+      top: 0;
+      left: calc(var(--gutter) * -1);
+      right: calc(var(--gutter) * -1);
+      height: clamp(15rem, 70vw, 20rem);
+      pointer-events: none;
+    }
+    .stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .rise {
+      position: absolute;
+      top: clamp(0.75rem, 4vw, 1.75rem);
+      right: max(-3.5rem, -12vw);
+      width: clamp(13rem, 62vw, 18.5rem);
+      aspect-ratio: 1;
+      animation: rise 1.8s var(--ease) both;
+    }
+    .moon { display: block; width: 100%; height: 100%; overflow: visible; animation: breath 9s ease-in-out 1.8s infinite; }
+    .glow { opacity: 0.55; animation: glow 9s ease-in-out infinite; }
+    .tw { animation: twinkle 4.5s ease-in-out infinite alternate; }
+    .tw:nth-child(even) { animation-duration: 6.5s; }
+
+    h1 {
+      position: relative;
+      font-size: clamp(2.75rem, 12.6vw, 4.25rem);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    h1 rt { font-size: 0.75rem; letter-spacing: 0.14em; }
+    .role { position: relative; margin-top: 1rem; font-size: 1.1875rem; line-height: 1.4; }
+    .place {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .save {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 3.5rem;
+      margin-top: 2rem;
+      padding: 0 1.25rem;
+      border-radius: 0.3rem;
+      background: var(--moon);
+      color: var(--ink-950);
       font-size: 0.875rem;
-      line-height: 1.6;
-      font-variant-ligatures: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 32px -14px oklch(0.86 0.06 245 / 0.6);
+      transition: background 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.12s var(--ease);
     }
-    .kw { color: var(--moon); }
-    .fn { color: var(--moon-bright); }
-    .lit { color: var(--text-muted); }
-    .acad { margin-top: 0.5rem; display: grid; gap: 1rem; }
-    .line { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; }
-    .line span:last-child { color: var(--text-muted); }
+    .save svg { flex: none; width: 1.25rem; height: 1.25rem; }
+    .save span:last-child { margin-left: auto; color: var(--ink-800); letter-spacing: 0.06em; text-transform: none; }
+    .save:active { transform: translateY(1px); }
+    .save:focus-visible { outline-color: var(--moon-bright); }
 
-    footer { color: var(--text-muted); font-size: 0.875rem; text-align: center; }
-    footer p:last-child { font-family: ui-monospace, Menlo, monospace; }
+    section + section { margin-top: clamp(3.75rem, 14vw, 5.5rem); }
+    .hero + section { margin-top: clamp(3rem, 11vw, 4.5rem); }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.75rem;
+      line-height: 1;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    h2 span { color: var(--moon); }
+    h2::after { content: ""; flex: 1; border-top: 1px solid var(--ink-700); }
+
+    .row {
+      display: grid;
+      grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 3.5rem;
+      padding-block: 0.625rem;
+      border-bottom: 1px solid var(--ink-700);
+      transition: border-color 0.25s var(--ease);
+    }
+    .key {
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .val { overflow-wrap: anywhere; transition: color 0.25s var(--ease); }
+    .row svg { width: 1rem; height: 1rem; color: var(--moon); transition: transform 0.3s var(--ease); }
+    a.row:active .val { color: var(--moon-bright); }
+
+    .statement {
+      margin-top: 1.5rem;
+      font-size: clamp(1.5rem, 6.6vw, 2.125rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .about { margin-top: 1rem; max-width: 34rem; color: var(--text-muted); }
+    .services {
+      margin-top: 1.25rem;
+      font-size: 0.8125rem;
+      letter-spacing: 0.06em;
+      color: var(--moon);
+    }
+    .studio .row { margin-top: 1.5rem; border-top: 1px solid var(--ink-700); }
+
+    .record li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      column-gap: 1rem;
+      padding-block: 0.875rem 0.75rem;
+      border-bottom: 1px solid var(--ink-700);
+    }
+    .record .key { padding-bottom: 0.2rem; }
+    @media (max-width: 22rem) {
+      .record li { flex-direction: column; align-items: flex-start; }
+    }
+
+    .close {
+      display: grid;
+      justify-items: start;
+      gap: 1.75rem;
+    }
+    .connect {
+      font-size: clamp(2.25rem, 10.5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 3rem;
+      padding: 0 1.25rem;
+      border: 1px solid var(--ink-700);
+      border-radius: 0.3rem;
+      font-size: 0.8125rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .ghost svg { width: 1rem; height: 1rem; color: var(--moon); }
+    .ghost:active { border-color: var(--moon); }
+
+    @media (hover: hover) {
+      .save:hover {
+        background: var(--moon-bright);
+        box-shadow: 0 0 0 1px var(--moon-bright) inset, 0 14px 40px -12px oklch(0.86 0.06 245 / 0.75);
+      }
+      a.row:hover { border-color: var(--moon-dim); }
+      a.row:hover .val { color: var(--moon-bright); }
+      a.row:hover svg { transform: translate(2px, -2px); }
+      .ghost:hover { border-color: var(--moon); color: var(--moon-bright); }
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      margin-top: clamp(3.5rem, 12vw, 5rem);
+      padding-block: 1.5rem 2.5rem;
+      border-top: 1px solid var(--ink-700);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    @keyframes rise { from { transform: translateY(1.5rem) scale(0.97); filter: brightness(0.6); } }
+    @keyframes breath { 50% { transform: translateY(-8px) scale(1.012); } }
+    @keyframes glow { 50% { opacity: 0.75; } }
+    @keyframes twinkle { to { opacity: 0.15; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rise, .moon, .glow, .tw { animation: none; }
+      .save, .row, .val, .row svg, .ghost { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <header class="brand">
-    <svg viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><circle cx="256" cy="256" r="256" fill="#042961"/><g filter="url(#s)"><path d="M420.3 483.111L276.753 435.322C272.747 433.47 269.854 430.877 268.074 427.543C266.293 424.209 266.293 420.689 268.074 416.985C269.854 413.28 272.747 410.687 276.753 409.205C280.759 407.723 284.988 407.723 289.439 409.205L409.617 449.214V30.2292L186.619 59.1247C182.168 59.4951 178.162 58.569 174.602 56.3463C171.041 54.1235 168.815 51.1599 167.925 47.4554C167.035 43.3803 167.925 39.861 170.596 36.8973C173.711 33.5633 177.495 31.711 181.946 31.3405L423.638 0.222269C428.979 -0.518632 433.653 0.592731 437.659 3.55636C441.22 6.52001 443 10.0393 443 14.1144V470.33C443 475.146 440.552 479.036 435.656 482C430.76 484.222 425.641 484.593 420.3 483.111ZM51.0849 459.772C47.0789 461.625 42.8504 461.995 38.3994 460.884C33.9483 460.143 30.61 458.105 28.3845 454.771C26.159 451.437 25.4913 447.918 26.3815 444.213C27.7168 440.509 30.3875 437.73 34.3934 435.878C74.4529 416.244 106.278 389.756 129.868 356.415C153.459 323.074 168.148 284.362 173.934 240.277C180.165 196.193 176.605 148.404 163.251 96.9111C162.361 93.2066 163.251 89.6873 165.922 86.3532C168.593 83.0191 172.153 81.1668 176.605 80.7963C181.056 80.0554 185.284 80.6111 189.29 82.4634C193.296 84.3156 195.521 87.2793 195.967 91.3543C210.21 146.552 213.993 198.231 207.317 246.39C200.64 294.179 183.949 336.411 157.242 373.086C130.981 409.39 95.5954 438.286 51.0849 459.772ZM252.05 264.172C247.599 264.542 243.593 263.616 240.032 261.393C236.471 259.171 234.246 256.207 233.355 252.502C232.465 248.427 233.355 244.908 236.026 241.944C239.142 238.61 242.925 236.758 247.376 236.388L358.207 222.496C363.104 221.755 367.332 222.496 370.893 224.718C374.899 226.941 377.124 230.09 377.57 234.165C378.46 237.869 377.347 241.389 374.231 244.723C371.561 247.687 368 249.539 363.549 250.28L252.05 264.172ZM252.05 174.707C247.599 175.077 243.593 174.151 240.032 171.928C236.471 169.706 234.246 166.742 233.355 163.037C232.465 158.962 233.355 155.443 236.026 152.479C239.142 149.145 242.925 147.293 247.376 146.923L358.207 133.031C363.104 132.29 367.332 133.216 370.893 135.809C374.899 138.032 377.124 140.995 377.57 144.7C378.46 148.404 377.347 151.924 374.231 155.258C371.561 158.222 368 160.074 363.549 160.815L252.05 174.707Z" fill="url(#g)"/></g><defs><filter id="s" color-interpolation-filters="sRGB"><feDropShadow dx="9" dy="14" stdDeviation="0" flood-opacity=".4"/></filter><linearGradient id="g" x1="234.5" y1="0" x2="234.5" y2="484" gradientUnits="userSpaceOnUse"><stop offset=".73" stop-color="#D2E4FF"/><stop offset="1" stop-color="#1E6FE9"/></linearGradient></defs></svg>
-    <div>
-      <p class="kana">ラシクウ</p>
-      <p class="wordmark">LASIKUU</p>
-      <p class="offer">ITソリューション</p>
-      <p class="offer" lang="en">Software Solutions</p>
-    </div>
+  <header class="bar">
+    <span class="brand">
+      <svg viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><circle cx="256" cy="256" r="256" fill="#042961"/><g filter="url(#s)"><path d="M420.3 483.111L276.753 435.322C272.747 433.47 269.854 430.877 268.074 427.543C266.293 424.209 266.293 420.689 268.074 416.985C269.854 413.28 272.747 410.687 276.753 409.205C280.759 407.723 284.988 407.723 289.439 409.205L409.617 449.214V30.2292L186.619 59.1247C182.168 59.4951 178.162 58.569 174.602 56.3463C171.041 54.1235 168.815 51.1599 167.925 47.4554C167.035 43.3803 167.925 39.861 170.596 36.8973C173.711 33.5633 177.495 31.711 181.946 31.3405L423.638 0.222269C428.979 -0.518632 433.653 0.592731 437.659 3.55636C441.22 6.52001 443 10.0393 443 14.1144V470.33C443 475.146 440.552 479.036 435.656 482C430.76 484.222 425.641 484.593 420.3 483.111ZM51.0849 459.772C47.0789 461.625 42.8504 461.995 38.3994 460.884C33.9483 460.143 30.61 458.105 28.3845 454.771C26.159 451.437 25.4913 447.918 26.3815 444.213C27.7168 440.509 30.3875 437.73 34.3934 435.878C74.4529 416.244 106.278 389.756 129.868 356.415C153.459 323.074 168.148 284.362 173.934 240.277C180.165 196.193 176.605 148.404 163.251 96.9111C162.361 93.2066 163.251 89.6873 165.922 86.3532C168.593 83.0191 172.153 81.1668 176.605 80.7963C181.056 80.0554 185.284 80.6111 189.29 82.4634C193.296 84.3156 195.521 87.2793 195.967 91.3543C210.21 146.552 213.993 198.231 207.317 246.39C200.64 294.179 183.949 336.411 157.242 373.086C130.981 409.39 95.5954 438.286 51.0849 459.772ZM252.05 264.172C247.599 264.542 243.593 263.616 240.032 261.393C236.471 259.171 234.246 256.207 233.355 252.502C232.465 248.427 233.355 244.908 236.026 241.944C239.142 238.61 242.925 236.758 247.376 236.388L358.207 222.496C363.104 221.755 367.332 222.496 370.893 224.718C374.899 226.941 377.124 230.09 377.57 234.165C378.46 237.869 377.347 241.389 374.231 244.723C371.561 247.687 368 249.539 363.549 250.28L252.05 264.172ZM252.05 174.707C247.599 175.077 243.593 174.151 240.032 171.928C236.471 169.706 234.246 166.742 233.355 163.037C232.465 158.962 233.355 155.443 236.026 152.479C239.142 149.145 242.925 147.293 247.376 146.923L358.207 133.031C363.104 132.29 367.332 133.216 370.893 135.809C374.899 138.032 377.124 140.995 377.57 144.7C378.46 148.404 377.347 151.924 374.231 155.258C371.561 158.222 368 160.074 363.549 160.815L252.05 174.707Z" fill="url(#g)"/></g><defs><filter id="s" color-interpolation-filters="sRGB"><feDropShadow dx="9" dy="14" stdDeviation="0" flood-opacity=".4"/></filter><linearGradient id="g" x1="234.5" y1="0" x2="234.5" y2="484" gradientUnits="userSpaceOnUse"><stop offset=".73" stop-color="#D2E4FF"/><stop offset="1" stop-color="#1E6FE9"/></linearGradient></defs></svg>
+      <ruby><span class="wordmark">LASIKUU</span><rt lang="ja">ラシクウ</rt></ruby>
+    </span>
+    <span class="tag">Software Solutions</span>
   </header>
 
   <main>
-    <section class="person" aria-label="Marko Leinikka">
-      <p class="role">代表・CEO</p>
-      <h1>
-        <span class="name-ja">レイニッカ マルコ</span>
-        <span class="name-en" lang="en">MARKO LEINIKKA</span>
-      </h1>
-      <p class="place">京都・Kyoto</p>
-    </section>
-
-    <div>
-      <a class="btn" href="/marko-leinikka.vcf">
-        <span>連絡先を保存</span>
-        <span lang="en">Save contact</span>
+    <section class="hero" aria-labelledby="name">
+      <div class="sky" aria-hidden="true">
+        <svg class="stars" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="oklch(0.94 0.04 240)"><circle class="tw" cx="181" cy="235" r="0.9" opacity="0.6"/><circle cx="203" cy="247" r="0.7" opacity="0.8"/><circle cx="190" cy="258" r="0.7" opacity="0.25"/><circle cx="179" cy="60" r="1.1" opacity="0.25"/><circle cx="238" cy="166" r="0.9" opacity="0.8"/><circle cx="260" cy="262" r="1.1" opacity="0.25"/><circle cx="24" cy="80" r="0.7" opacity="0.8"/><circle cx="12" cy="195" r="0.9" opacity="0.8"/><circle cx="337" cy="218" r="1.4" opacity="0.45"/><circle class="tw" cx="200" cy="278" r="0.9" opacity="0.45"/><circle cx="163" cy="232" r="0.6" opacity="0.45"/><circle cx="126" cy="96" r="0.8" opacity="0.25"/><circle cx="28" cy="322" r="0.9" opacity="0.25"/><circle cx="339" cy="162" r="0.6" opacity="0.25"/><circle cx="85" cy="389" r="0.6" opacity="0.6"/><circle cx="150" cy="298" r="0.9" opacity="0.25"/><circle cx="226" cy="83" r="1.4" opacity="0.45"/><circle cx="135" cy="131" r="0.6" opacity="0.6"/><circle class="tw" cx="303" cy="50" r="0.7" opacity="0.25"/><circle cx="4" cy="195" r="0.9" opacity="0.35"/><circle cx="273" cy="79" r="1.1" opacity="0.35"/><circle cx="394" cy="323" r="0.9" opacity="0.6"/><circle cx="47" cy="177" r="0.7" opacity="0.25"/><circle cx="108" cy="408" r="1.1" opacity="0.45"/><circle cx="399" cy="8" r="0.7" opacity="0.6"/><circle cx="398" cy="253" r="1.1" opacity="0.25"/><circle cx="17" cy="61" r="0.9" opacity="0.45"/><circle class="tw" cx="4" cy="256" r="0.8" opacity="0.6"/><circle cx="29" cy="38" r="1.1" opacity="0.35"/><circle cx="6" cy="155" r="1.1" opacity="0.6"/><circle cx="51" cy="247" r="1.1" opacity="0.35"/><circle cx="347" cy="77" r="0.7" opacity="0.45"/><circle cx="363" cy="343" r="0.7" opacity="0.35"/><circle cx="63" cy="264" r="1.1" opacity="0.35"/></g></svg>
+        <div class="rise"><svg class="moon" viewBox="-110 -110 220 220" aria-hidden="true" focusable="false"><defs><radialGradient id="m-body" cx="36%" cy="32%" r="78%"><stop offset="0" stop-color="oklch(0.95 0.025 245)"/><stop offset=".4" stop-color="oklch(0.88 0.04 247)"/><stop offset=".72" stop-color="oklch(0.74 0.05 252)"/><stop offset="1" stop-color="oklch(0.56 0.055 258)"/></radialGradient><radialGradient id="m-limb"><stop offset=".74" stop-color="oklch(0.4 0.04 260 / 0)"/><stop offset="1" stop-color="oklch(0.34 0.04 262 / 0.6)"/></radialGradient><radialGradient id="m-bowl" cx="39.08%" cy="39.08%" r="58%"><stop offset="0" stop-color="oklch(0.46 0.04 260 / 0.42)"/><stop offset=".62" stop-color="oklch(0.55 0.045 258 / 0.16)"/><stop offset="1" stop-color="oklch(0.6 0.045 256 / 0)"/></radialGradient><radialGradient id="m-bowld" cx="39.08%" cy="39.08%" r="58%"><stop offset="0" stop-color="oklch(0.14 0.018 264 / 0.5)"/><stop offset=".65" stop-color="oklch(0.2 0.02 262 / 0.2)"/><stop offset="1" stop-color="oklch(0.26 0.022 260 / 0)"/></radialGradient><radialGradient id="m-mare"><stop offset="0" stop-color="oklch(0.46 0.045 258 / 0.5)"/><stop offset=".7" stop-color="oklch(0.5 0.045 256 / 0.28)"/><stop offset="1" stop-color="oklch(0.55 0.045 254 / 0)"/></radialGradient><radialGradient id="m-mared"><stop offset="0" stop-color="oklch(0.16 0.018 264 / 0.6)"/><stop offset=".7" stop-color="oklch(0.2 0.02 262 / 0.3)"/><stop offset="1" stop-color="oklch(0.24 0.022 260 / 0)"/></radialGradient><radialGradient id="m-earth" cx="40%" cy="36%" r="80%"><stop offset="0" stop-color="oklch(0.32 0.026 254 / 0.88)"/><stop offset=".6" stop-color="oklch(0.25 0.022 260 / 0.82)"/><stop offset="1" stop-color="oklch(0.2 0.02 264 / 0.78)"/></radialGradient><linearGradient id="m-fade" x2="1" y2="1"><stop offset="0" stop-color="oklch(0.97 0.035 240 / 0)"/><stop offset=".5" stop-color="oklch(0.98 0.03 240 / 0.85)"/><stop offset="1" stop-color="oklch(0.97 0.035 240 / 0)"/></linearGradient><filter id="m-blur" color-interpolation-filters="sRGB" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter><filter id="m-soft" color-interpolation-filters="sRGB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.4"/></filter><filter id="m-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter><filter id="m-grain" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter><clipPath id="m-disc"><circle r="100"/></clipPath><clipPath id="m-lit"><path d="M0-100A100 100 0 0 0 0 100A72.9 100 0 0 0 0-100Z"/></clipPath><clipPath id="m-out"><path clip-rule="evenodd" d="M-110-110H110V110H-110ZM100 0A100 100 0 1 0-100 0A100 100 0 1 0 100 0Z"/></clipPath></defs><path class="glow" d="M0-100A100 100 0 0 0 0 100A72.9 100 0 0 0 0-100Z" fill="oklch(0.8 0.07 246)" filter="url(#m-glow)"/><g clip-path="url(#m-disc)"><circle r="100" fill="oklch(0.19 0.02 260)"/><circle r="100" fill="url(#m-earth)"/><g opacity=".6"><g filter="url(#m-blur)"><ellipse cx="-26" cy="-24" rx="34" ry="28" transform="rotate(-18 -26 -24)" fill="url(#m-mared)" opacity="1"/><ellipse cx="30" cy="18" rx="30" ry="36" transform="rotate(12 30 18)" fill="url(#m-mared)" opacity="0.9"/><ellipse cx="-4" cy="46" rx="26" ry="18" transform="rotate(6 -4 46)" fill="url(#m-mared)" opacity="0.8"/><ellipse cx="44" cy="-30" rx="18" ry="16" fill="url(#m-mared)" opacity="0.7"/></g><g fill="none" filter="url(#m-soft)"><circle cx="14" cy="-8" r="12.35" fill="url(#m-bowld)"/><circle cx="13.21" cy="-8.79" r="12.48" stroke="oklch(0.46 0.03 252)" stroke-width="0.91" opacity="0.11"/><circle cx="14.79" cy="-7.21" r="10.4" stroke="oklch(0.13 0.018 264)" stroke-width="1.56" opacity="0.27"/><circle cx="-46" cy="14" r="9.5" fill="url(#m-bowld)"/><circle cx="-46.64" cy="13.36" r="9.6" stroke="oklch(0.46 0.03 252)" stroke-width="0.7" opacity="0.12"/><circle cx="-45.36" cy="14.64" r="8" stroke="oklch(0.13 0.018 264)" stroke-width="1.2" opacity="0.29"/><circle cx="50" cy="40" r="7.6" fill="url(#m-bowld)"/><circle cx="49.46" cy="39.46" r="7.68" stroke="oklch(0.46 0.03 252)" stroke-width="0.6" opacity="0.13"/><circle cx="50.54" cy="40.54" r="6.4" stroke="oklch(0.13 0.018 264)" stroke-width="0.96" opacity="0.31"/><circle cx="-34" cy="-54" r="6.65" fill="url(#m-bowld)"/><circle cx="-34.48" cy="-54.48" r="6.72" stroke="oklch(0.46 0.03 252)" stroke-width="0.6" opacity="0.13"/><circle cx="-33.52" cy="-53.52" r="5.6" stroke="oklch(0.13 0.018 264)" stroke-width="0.84" opacity="0.31"/><circle cx="24" cy="56" r="5.7" fill="url(#m-bowld)"/><circle cx="23.61" cy="55.61" r="5.76" stroke="oklch(0.46 0.03 252)" stroke-width="0.6" opacity="0.12"/><circle cx="24.39" cy="56.39" r="4.8" stroke="oklch(0.13 0.018 264)" stroke-width="0.8" opacity="0.29"/></g></g><circle r="100" fill="url(#m-limb)"/><path d="M0-100A100 100 0 0 0 0 100A72.9 100 0 0 0 0-100Z" fill="url(#m-body)"/><g clip-path="url(#m-lit)"><g filter="url(#m-blur)"><ellipse cx="-26" cy="-24" rx="34" ry="28" transform="rotate(-18 -26 -24)" fill="url(#m-mare)" opacity="1"/><ellipse cx="30" cy="18" rx="30" ry="36" transform="rotate(12 30 18)" fill="url(#m-mare)" opacity="0.9"/><ellipse cx="-4" cy="46" rx="26" ry="18" transform="rotate(6 -4 46)" fill="url(#m-mare)" opacity="0.8"/><ellipse cx="44" cy="-30" rx="18" ry="16" fill="url(#m-mare)" opacity="0.7"/></g><g fill="none" filter="url(#m-soft)"><circle cx="14" cy="-8" r="12.35" fill="url(#m-bowl)"/><circle cx="13.21" cy="-8.79" r="12.48" stroke="oklch(0.95 0.025 245)" stroke-width="0.91" opacity="0.26"/><circle cx="14.79" cy="-7.21" r="10.4" stroke="oklch(0.36 0.035 262)" stroke-width="1.56" opacity="0.34"/><circle cx="-46" cy="14" r="9.5" fill="url(#m-bowl)"/><circle cx="-46.64" cy="13.36" r="9.6" stroke="oklch(0.95 0.025 245)" stroke-width="0.7" opacity="0.27"/><circle cx="-45.36" cy="14.64" r="8" stroke="oklch(0.36 0.035 262)" stroke-width="1.2" opacity="0.36"/><circle cx="50" cy="40" r="7.6" fill="url(#m-bowl)"/><circle cx="49.46" cy="39.46" r="7.68" stroke="oklch(0.95 0.025 245)" stroke-width="0.6" opacity="0.29"/><circle cx="50.54" cy="40.54" r="6.4" stroke="oklch(0.36 0.035 262)" stroke-width="0.96" opacity="0.38"/><circle cx="-34" cy="-54" r="6.65" fill="url(#m-bowl)"/><circle cx="-34.48" cy="-54.48" r="6.72" stroke="oklch(0.95 0.025 245)" stroke-width="0.6" opacity="0.29"/><circle cx="-33.52" cy="-53.52" r="5.6" stroke="oklch(0.36 0.035 262)" stroke-width="0.84" opacity="0.38"/><circle cx="24" cy="56" r="5.7" fill="url(#m-bowl)"/><circle cx="23.61" cy="55.61" r="5.76" stroke="oklch(0.95 0.025 245)" stroke-width="0.6" opacity="0.27"/><circle cx="24.39" cy="56.39" r="4.8" stroke="oklch(0.36 0.035 262)" stroke-width="0.8" opacity="0.36"/></g><circle r="100" fill="oklch(0.6 0.04 255)" filter="url(#m-grain)" opacity=".08"/></g><circle r="100" fill="url(#m-limb)"/></g><g clip-path="url(#m-out)"><circle r="100.4" fill="none" stroke="oklch(0.9 0.04 244)" stroke-width=".8" opacity=".3"/><path d="M-102.4 -0.91A102.4 102.4 0 0 1 -32.4 -97.14" fill="none" stroke="url(#m-fade)" stroke-width="2.2" stroke-linecap="round" filter="url(#m-soft)" opacity=".6"/></g></svg></div>
+      </div>
+      <h1 id="name"><ruby>Marko<rt lang="ja">マルコ</rt></ruby> <ruby>Leinikka<rt lang="ja">レイニッカ</rt></ruby></h1>
+      <p class="role">CEO, LASIKUU</p>
+      <p class="place"><ruby>Kyoto<rt lang="ja">京都</rt></ruby></p>
+      <a class="save" href="/marko-leinikka.vcf">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="8" cy="6.5" r="3.25"/><path d="M2 17.5c0-3.3 2.7-5.5 6-5.5 1.6 0 3 .5 4.1 1.3M15.5 11v6M12.5 14h6"/></svg>
+        <span>Save contact</span>
+        <span>vCard</span>
       </a>
-    </div>
-
-    <nav aria-label="連絡先 / Contact">
-      <ul class="links">
-        <li><a class="row" href="mailto:contact@lasikuu.jp">Email <span>contact@lasikuu.jp</span></a></li>
-        <li><a class="row" href="https://www.linkedin.com/in/marko-leinikka/">LinkedIn <span>marko-leinikka</span></a></li>
-        <li><a class="row" href="https://github.com/CrescentKohana">GitHub <span>CrescentKohana</span></a></li>
-        <li><a class="row" href="https://lin.ee/qXW81U0">LINE <span>lin.ee/qXW81U0</span></a></li>
-        <li><a class="row" href="https://t.me/lasikuu">Telegram <span>@lasikuu</span></a></li>
-      </ul>
-    </nav>
-
-    <section class="about" aria-label="LASIKUU">
-      <p class="services">相談・設計・開発・支援</p>
-      <p class="services" lang="en">consult · design · develop · support</p>
-      <p>日本・京都を拠点とする独立系ソフトウェアスタジオ。</p>
-      <p lang="en">Independent software studio based in Kyoto, Japan.</p>
-      <p>ガラスの月 · ソフトウェアスタジオ</p>
-      <p lang="en">Glass Moon · software studio</p>
-      <a class="row" href="https://lasikuu.jp/?utm_source=tap&amp;utm_medium=nfc">lasikuu.jp</a>
     </section>
 
-    <section class="back" aria-labelledby="tagline">
-      <h2 id="tagline" lang="en">Solving complex challenges with tailored software solutions.</h2>
-      <p lang="en">Let's connect.</p>
-      <pre tabindex="0"><code>c := <span class="fn">make</span>(<span class="kw">chan struct</span> {product <span class="kw">any</span>; e <span class="kw">error</span>}, <span class="lit">1</span>)
-<span class="kw">go</span> <span class="fn">Connect</span>(c)
-<span class="kw">if</span> res := &lt;-c; res.e == <span class="kw">nil</span> {
-    log.<span class="fn">Println</span>(<span class="lit">"delivering"</span>, res.product)
-}</code></pre>
-      <h3>学歴・Academics</h3>
-      <ul class="acad">
-        <li>
-          <p class="line"><span>京都大学</span> <span>特別聴講学生</span></p>
-          <p class="line" lang="en"><span>Kyoto University</span> <span>Special Auditor</span></p>
-        </li>
-        <li>
-          <p class="line"><span>ヘルシンキ大学</span> <span>コンピュータサイエンス</span></p>
-          <p class="line" lang="en"><span>University of Helsinki</span> <span>CS</span></p>
-        </li>
+    <section aria-labelledby="reach">
+      <h2 id="reach"><span>01</span> Reach</h2>
+      <ul>
+        <li><a class="row" href="mailto:contact@lasikuu.jp"><span class="key">Email</span><span class="val">contact@lasikuu.jp</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a></li>
+        <li><a class="row" href="https://www.linkedin.com/in/marko-leinikka/"><span class="key">LinkedIn</span><span class="val">marko-leinikka</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a></li>
+        <li><a class="row" href="https://github.com/CrescentKohana"><span class="key">GitHub</span><span class="val">CrescentKohana</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a></li>
+        <li><a class="row" href="https://t.me/lasikuu"><span class="key">Telegram</span><span class="val">@lasikuu</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a></li>
       </ul>
+    </section>
+
+    <section class="studio" aria-labelledby="studio">
+      <h2 id="studio"><span>02</span> Studio</h2>
+      <p class="statement">Solving complex challenges with tailored software solutions.</p>
+      <p class="about">Independent software studio based in Kyoto, Japan.</p>
+      <p class="services">consult · design · develop · support</p>
+      <a class="row" href="https://lasikuu.jp/?utm_source=tap&amp;utm_medium=nfc"><span class="key">Web</span><span class="val">lasikuu.jp</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
+    </section>
+
+    <section aria-labelledby="record">
+      <h2 id="record"><span>03</span> Record</h2>
+      <ul class="record">
+        <li><ruby>Kyoto University<rt lang="ja">京都大学</rt></ruby> <span class="key">Special Auditor</span></li>
+        <li><ruby>University of Helsinki<rt lang="ja">ヘルシンキ大学</rt></ruby> <span class="key">Computer Science</span></li>
+      </ul>
+    </section>
+
+    <section class="close" aria-label="Let's connect">
+      <p class="connect">Let's connect.</p>
+      <a class="ghost" href="mailto:contact@lasikuu.jp">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1"/><path d="m2.25 4 5.75 4.75L13.75 4"/></svg>
+        Write to Marko
+      </a>
     </section>
   </main>
 
   <footer>
-    <p>© LASIKUU（ラシクウ）</p>
+    <p>© LASIKUU</p>
     <p>35.0116°N 135.7681°E</p>
   </footer>
 </body>
