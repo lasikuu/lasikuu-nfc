@@ -4,6 +4,7 @@ import { loadHtml } from './document.mjs';
 import { deepestElementsContaining, describeElement, findAll, findByTag, nearestLang, renderedText } from './html.mjs';
 import {
   CERTIFICATIONS,
+  CERTIFICATION_CODES,
   FORBIDDEN_HREF_PATTERNS,
   INDEX_CONTENT_ORDER,
   INDEX_FORBIDDEN_STRINGS,
@@ -70,8 +71,9 @@ describe('index.html rendered text (criterion 6)', () => {
   });
 
   for (const certification of CERTIFICATIONS) {
-    test(`${JSON.stringify(certification)} is a list item of its own`, () => {
-      const items = findByTag(loadHtml('index.html').root, 'li').filter((li) => renderedText(li) === certification);
+    const expected = CERTIFICATION_CODES[certification] ? `${certification} ${CERTIFICATION_CODES[certification]}` : certification;
+    test(`${JSON.stringify(expected)} is a list item of its own`, () => {
+      const items = findByTag(loadHtml('index.html').root, 'li').filter((li) => renderedText(li) === expected);
       assert.equal(items.length, 1, 'expected exactly one <li> holding exactly this text');
     });
   }

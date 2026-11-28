@@ -99,6 +99,13 @@ export const CERTIFICATIONS = [
   'AWS Certified AI Business Strategist',
 ];
 
+export const CERTIFICATION_CODES = {
+  'AWS Certified Security – Specialty': 'SCS-C03',
+  'AWS Certified Solutions Architect – Associate': 'SAA-C03',
+  'AWS Certified Developer – Associate': 'DVA-C02',
+  'AWS Certified AI Business Strategist': 'AIB-C01',
+};
+
 export const INDEX_RENDERED_STRINGS = [
   'LASIKUU',
   'ラシクウ',
@@ -108,7 +115,6 @@ export const INDEX_RENDERED_STRINGS = [
   'Leinikka',
   'レイニッカ',
   'Founder, LASIKUU',
-  'Forward-deployed engineer',
   'Kyoto',
   '京都',
   'Save contact',
@@ -155,12 +161,11 @@ export const INDEX_MARKERS_IN_ORDER = [
   '35.0116°N',
 ];
 
-export const INDEX_FORBIDDEN_STRINGS = ['Glass Moon', 'ガラスの月', 'LINE', 'chan struct', 'CEO, LASIKUU'];
+export const INDEX_FORBIDDEN_STRINGS = ['Glass Moon', 'ガラスの月', 'LINE', 'chan struct', 'CEO, LASIKUU', 'Forward-deployed engineer'];
 
 export const INDEX_CONTENT_ORDER = [
   'Leinikka',
   'Founder, LASIKUU',
-  'Forward-deployed engineer',
   'Kyoto',
   'Helsinki',
   'Finland',

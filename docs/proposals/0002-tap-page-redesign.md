@@ -37,7 +37,7 @@ In order:
 1. **Top bar:** the LASIKUU mark (inline SVG) and the Oxanium wordmark `LASIKUU` with the reading ラシクウ; on the
    right, `Software Solutions`.
 2. **Hero:** the rendered moon (inline SVG, decorative); `<h1>` `Marko Leinikka` with readings マルコ and レイニッカ;
-   `Founder, LASIKUU`, then a quieter line `Forward-deployed engineer`; the location `Kyoto, Japan / Helsinki, Finland` with the reading 京都 over Kyoto, Helsinki
+   `Founder, LASIKUU`; the location `Kyoto, Japan / Helsinki, Finland` with the reading 京都 over Kyoto, Helsinki
    shown as the secondary location; the primary action `Save contact` linking to `/marko-leinikka.vcf`.
 3. **01 Reach:** Email `contact@lasikuu.jp`, LinkedIn `marko-leinikka`, GitHub `CrescentKohana`, Telegram `@lasikuu`,
    in that order, each a full-width row link with a small stroke icon (Lucide, ISC).
@@ -47,9 +47,9 @@ In order:
 5. **03 Record:** `Kyoto University` (京都大学), `Special Auditor`; `University of Helsinki` (ヘルシンキ大学),
    `Computer Science`; a speaking entry, `AWS Amplify Conference 2026` linking to
    `https://aws-amplify-jp.github.io/conference/2026/`, with the talk title in English (`Keeping the “why” with ADRs:
-   a pharmacy web questionnaire built on AWS Amplify`) and the key `Speaker`; then, smaller and quieter, Certifications: JLPT N1, AWS Certified Security – Specialty,
-   AWS Certified Solutions Architect – Associate, AWS Certified Developer – Associate, AWS Certified AI Business
-   Strategist.
+   a pharmacy web questionnaire built on AWS Amplify`) and the key `Speaker`; then, smaller and quieter, Certifications: JLPT N1, AWS Certified Security – Specialty (SCS-C03),
+   AWS Certified Solutions Architect – Associate (SAA-C03), AWS Certified Developer – Associate (DVA-C02), AWS
+   Certified AI Business Strategist (AIB-C01), each exam code set small beside its name.
 6. **Close:** `Let's connect.` with a second link to `mailto:contact@lasikuu.jp`.
 7. **Footer:** `© LASIKUU` and `35.0116°N 135.7681°E`.
 
@@ -75,7 +75,7 @@ Files:
 5. Both HTML files have `<meta charset="utf-8">`, `<meta name="viewport" content="width=device-width,
    initial-scale=1">`, and the titles `Marko Leinikka · LASIKUU` (`index.html`) and `404 · LASIKUU` (`404.html`).
 6. The rendered text of `index.html` (definition as in 0001) contains every one of: `LASIKUU`, `ラシクウ`,
-   `Software Solutions`, `Marko`, `マルコ`, `Leinikka`, `レイニッカ`, `Founder, LASIKUU`, `Forward-deployed engineer`, `Kyoto`, `京都`, `Save contact`,
+   `Software Solutions`, `Marko`, `マルコ`, `Leinikka`, `レイニッカ`, `Founder, LASIKUU`, `Kyoto`, `京都`, `Save contact`,
    `Reach`, `Email`, `contact@lasikuu.jp`, `LinkedIn`, `marko-leinikka`, `GitHub`, `CrescentKohana`, `Telegram`,
    `@lasikuu`, `Studio`, `Independent software studio based in Kyoto, Japan.`, `consult · design · develop · support`,
    `Solving complex challenges with tailored software solutions.`, `lasikuu.jp`, `Record`, `Kyoto University`,

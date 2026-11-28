@@ -138,8 +138,7 @@ that reads as data. Japanese readings fall back to the platform's Japanese face.
 - **Display** (700, clamp(2.75rem, 12.6vw, 4.25rem), 1.14): the name, and "Let's connect." at a slightly smaller
   clamp.
 - **Headline** (600, clamp(1.5rem, 6.6vw, 2.125rem), 1.18): the studio statement.
-- **Body** (400, 1rem, 1.6): values in rows and supporting copy, measure capped at 34rem; the role line is 1.1875rem,
-  with a quieter muted line under it ("Forward-deployed engineer").
+- **Body** (400, 1rem, 1.6): values in rows and supporting copy, measure capped at 34rem; the role line is 1.1875rem.
 - **Label** (Geist Mono 500, 0.6875rem to 0.875rem, 0.1em to 0.18em, uppercase): section headings, row keys, the
   top-bar tag, buttons, footer. Tabular numerals.
 - **Reading** (0.6875rem, or 1rem over the name, muted, left-aligned to the word, 0.3em clear of it): Japanese ruby

@@ -51,7 +51,7 @@ sending people to the full marketing site, which is heavy, slow from Japan, and 
 
 ## Evidence on Hand
 
-- The paper business card's copy, reused verbatim except the title (代表・CEO on paper; Founder and Forward-deployed engineer on the
+- The paper business card's copy, reused verbatim except the title (代表・CEO on paper; Founder on the
   page, Founder & Technical Consultant in the vCard): name, 京都・Kyoto, the services line,
   the tagline "Solving complex challenges with tailored software solutions." / "Let's connect.", academics.
 - `public/marko-leinikka.vcf`, `public/favicon.svg` and the inline mark.
