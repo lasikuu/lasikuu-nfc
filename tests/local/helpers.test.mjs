@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
+import { brotliCompressSync } from 'node:zlib';
 import {
   compositeOver,
   contrastRatio,
@@ -25,6 +26,7 @@ import {
   parseHtml,
 } from './html.mjs';
 import { looksLikePasswordAssignment } from './secrets.mjs';
+import { woff2CodePoints } from './woff2.mjs';
 
 describe('HTML helper', () => {
   test('rendered text drops tags without inserting spaces and collapses whitespace', () => {
@@ -218,5 +220,77 @@ describe('password assignment detector', () => {
     assert.ok(!looksLikePasswordAssignment(`The ${word} must protect writing only.`));
     assert.ok(!looksLikePasswordAssignment(`${word}: kept in the ${word} manager`));
     assert.ok(!looksLikePasswordAssignment('Reading must stay open.'));
+  });
+});
+
+function uIntBase128(value) {
+  const bytes = [value & 0x7f];
+  for (let rest = value >> 7; rest > 0; rest >>= 7) bytes.unshift((rest & 0x7f) | 0x80);
+  return Buffer.from(bytes);
+}
+
+function u16(...values) {
+  const buffer = Buffer.alloc(values.length * 2);
+  values.forEach((value, index) => buffer.writeUInt16BE(value, index * 2));
+  return buffer;
+}
+
+function u32(...values) {
+  const buffer = Buffer.alloc(values.length * 4);
+  values.forEach((value, index) => buffer.writeUInt32BE(value, index * 4));
+  return buffer;
+}
+
+function syntheticCmap() {
+  const segments = 3;
+  const format4 = Buffer.concat([
+    u16(4, 0, 0, segments * 2, 0, 0, 0),
+    u16(0x7a, 0x31, 0xffff),
+    u16(0),
+    u16(0x78, 0x30, 0xffff),
+    u16((1 - 0x78) & 0xffff, 0, 1),
+    u16(0, 4, 0),
+    u16(5, 0),
+  ]);
+  const format12 = Buffer.concat([u16(12, 0), u32(16 + 12, 0, 1), u32(0x1f600, 0x1f601, 7)]);
+  const header = Buffer.concat([u16(0, 2), u16(3, 1), u32(20), u16(3, 10), u32(20 + format4.length)]);
+  return Buffer.concat([header, format4, format12]);
+}
+
+function syntheticWoff2(cmap) {
+  const directory = Buffer.concat([
+    Buffer.from([0x02]), uIntBase128(4),
+    Buffer.from([0x0a]), uIntBase128(300), uIntBase128(6),
+    Buffer.from([0x0b]), uIntBase128(20), uIntBase128(0),
+    Buffer.from([0x00]), uIntBase128(cmap.length),
+  ]);
+  const stream = brotliCompressSync(Buffer.concat([Buffer.alloc(4, 1), Buffer.alloc(6, 2), cmap]));
+  const header = Buffer.concat([
+    Buffer.from('wOF2'), u32(0x00010000, 0), u16(4, 0), u32(0, stream.length), Buffer.alloc(24),
+  ]);
+  return Buffer.concat([header, directory, stream]);
+}
+
+describe('WOFF2 cmap reader', () => {
+  const codePoints = woff2CodePoints(syntheticWoff2(syntheticCmap()));
+
+  test('reads format 4 segments with and without a glyph id array, skipping glyph 0', () => {
+    assert.deepEqual(
+      [...codePoints].filter((code) => code < 0x100).sort((a, b) => a - b),
+      [0x30, 0x78, 0x79, 0x7a],
+    );
+  });
+
+  test('reads format 12 groups', () => {
+    assert.ok(codePoints.has(0x1f600) && codePoints.has(0x1f601));
+    assert.ok(!codePoints.has(0x1f602));
+  });
+
+  test('skips tables with transformed lengths before the cmap table', () => {
+    assert.ok(codePoints.has(0x79));
+  });
+
+  test('rejects a file without the wOF2 signature', () => {
+    assert.throws(() => woff2CodePoints(Buffer.alloc(64)), /not a WOFF2 file/);
   });
 });

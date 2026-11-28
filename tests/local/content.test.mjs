@@ -17,6 +17,7 @@ import {
   NOT_FOUND_STRINGS,
   PAGE_LANGUAGE,
   READING_LANGUAGE,
+  REACH_HREFS,
   STUDIO_LINK_HREF,
   VCARD_HREF,
 } from './spec.mjs';
@@ -183,5 +184,34 @@ describe('404.html (criterion 10)', () => {
 describe('index.html structure (Page content)', () => {
   test('the mark is an inline SVG in the page body', () => {
     assert.ok(findByTag(loadHtml('index.html').root, 'svg').length >= 1);
+  });
+});
+
+describe('index.html icons', () => {
+  const useTarget = (use) => use.attrs.href ?? use.attrs['xlink:href'];
+
+  test('every <use> points at a <symbol> defined in the same document', () => {
+    const { root } = loadHtml('index.html');
+    const symbolIds = new Set(findByTag(root, 'symbol').map((symbol) => symbol.attrs.id));
+    const uses = findByTag(root, 'use');
+    assert.ok(uses.length > 0, 'no <use> element found');
+    const dangling = uses
+      .map(useTarget)
+      .filter((target) => !(target?.startsWith('#') && symbolIds.has(target.slice(1))));
+    assert.deepEqual(dangling, []);
+  });
+
+  test('each Reach row link has an icon <use> of its own, not shared with the other rows', () => {
+    const links = REACH_HREFS.map((href) => anchors(loadHtml('index.html')).find((a) => a.attrs.href === href));
+    assert.deepEqual(
+      REACH_HREFS.filter((_, index) => !links[index]),
+      [],
+      'Reach links missing',
+    );
+    const targets = links.map((link) => new Set(findByTag(link, 'use').map(useTarget)));
+    const withoutOwnIcon = REACH_HREFS.filter(
+      (_, index) => ![...targets[index]].some((target) => targets.every((other, otherIndex) => otherIndex === index || !other.has(target))),
+    );
+    assert.deepEqual(withoutOwnIcon, []);
   });
 });

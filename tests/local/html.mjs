@@ -8,7 +8,7 @@ const CLOSES_PARAGRAPH = new Set([
   'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'main', 'nav', 'ol', 'p', 'pre', 'section',
   'table', 'ul',
 ]);
-const NOT_RENDERED = new Set(['style', 'script', 'svg', 'head', 'title', 'template']);
+export const NOT_RENDERED = new Set(['style', 'script', 'svg', 'head', 'title', 'template']);
 
 const NAMED_ENTITIES = {
   amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0', copy: '©', reg: '®', deg: '°',

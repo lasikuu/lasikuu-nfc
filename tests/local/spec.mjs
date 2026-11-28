@@ -14,6 +14,7 @@ export const PUBLIC_FILES = [
   'marko-leinikka.vcf',
 ];
 
+export const LATIN_TEXT_FONT = 'fonts/geist-400.woff2';
 export const FONT_DIRECTORY = 'fonts';
 export const MAX_FONT_BYTES = 16000;
 export const WOFF2_MAGIC = 'wOF2';
@@ -190,6 +191,8 @@ export const INDEX_HREFS_IN_ORDER = [
   'https://t.me/lasikuu',
   'https://lasikuu.jp/?utm_source=tap&utm_medium=nfc',
 ];
+
+export const REACH_HREFS = INDEX_HREFS_IN_ORDER.slice(1, 5);
 
 export const FORBIDDEN_HREF_PATTERNS = [/lin\.ee/i, /^https:\/\/lasikuu\.jp\/privacy-policy/i];
 
