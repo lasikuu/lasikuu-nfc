@@ -63,15 +63,11 @@ describe(`deployed site ${BASE.origin} (criteria 14-17)`, () => {
       }
     }
 
-    test('GET /fonts/geist-400.woff2 returns 200 with Content-Type font/woff2', async () => {
-      const { response } = await get(at('/fonts/geist-400.woff2'));
-      assert.equal(response.status, 200);
-      assert.equal(response.headers.get('content-type'), WOFF2_CONTENT_TYPE);
-    });
-
     for (const font of FONT_FILES) {
-      test(`GET /${font} is served byte for byte as public/${font}`, async () => {
-        const { body } = await get(at(`/${font}`));
+      test(`GET /${font} returns 200, Content-Type font/woff2 and the bytes of public/${font}`, async () => {
+        const { response, body } = await get(at(`/${font}`));
+        assert.equal(response.status, 200);
+        assert.equal(response.headers.get('content-type'), WOFF2_CONTENT_TYPE);
         assert.ok(body.equals(readPublic(font)), `deployed ${font} differs from the repository file`);
       });
     }

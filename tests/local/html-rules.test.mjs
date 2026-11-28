@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
-import { statSync } from 'node:fs';
 import { describe, test } from 'node:test';
 import { isColourProperty, valueTokens } from './css.mjs';
 import { allDeclarations, loadHtml, presentationColourAttributes, subresourceFetches } from './document.mjs';
 import { findAll, findByTag } from './html.mjs';
-import { gzipSize, publicPath } from './site.mjs';
+import { gzipSize } from './site.mjs';
 import {
   FONT_FAMILIES,
   FONT_FILES,
@@ -37,16 +36,7 @@ function unquote(value) {
 const isDataFace = (face) => /data:/i.test(declarationValue(face, 'src') ?? '');
 
 const GEIST_SOURCE = /^url\(\s*(["'])\/(fonts\/[a-z0-9-]+\.woff2)\1\s*\)\s*format\(\s*(["'])woff2\3\s*\)$/i;
-const FONT_URL = /^\/fonts\/[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
-
-function isExistingFontUrl(value) {
-  if (!FONT_URL.test(value)) return false;
-  try {
-    return statSync(publicPath(value.slice(1))).isFile();
-  } catch {
-    return false;
-  }
-}
+const FONT_URLS = new Set(FONT_FILES.map((font) => `/${font}`));
 
 function monospaceStacks(doc) {
   const fromRules = doc.rules.filter((rule) => !rule.atRule).flatMap((rule) => rule.declarations);
@@ -87,11 +77,11 @@ for (const name of HTML_FILES) {
   });
 
   describe(`${name}: subresources (criterion 4)`, () => {
-    test('the only fetches are the favicon icon link and existing files under /fonts/', () => {
+    test('the only fetches are the favicon icon link and the four font files', () => {
       const offenders = subresourceFetches(loadHtml(name))
         .filter(({ kind, value, detail }) => {
           const favicon = kind === 'link href' && value === '/favicon.svg' && detail === 'rel=icon';
-          return !favicon && !isExistingFontUrl(value);
+          return !favicon && !FONT_URLS.has(value);
         })
         .map(({ kind, value, detail }) => `${kind} ${value} (${detail})`);
       assert.deepEqual(offenders, []);

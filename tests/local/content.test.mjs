@@ -27,6 +27,14 @@ const insideTag = (element, tag) => {
 };
 const rootElement = (doc) => doc.root.children.find((child) => child.type === 'element');
 
+function wrongLang(doc, text, { inRt = false } = {}) {
+  const holders = deepestElementsContaining(doc.root, text);
+  assert.ok(holders.length > 0, 'string not found in the body');
+  return holders
+    .filter((holder) => nearestLang(holder) !== READING_LANGUAGE || (inRt && !insideTag(holder, 'rt')))
+    .map((holder) => `${describeElement(holder)} has nearest lang ${JSON.stringify(nearestLang(holder))}, inside <rt>: ${insideTag(holder, 'rt')}`);
+}
+
 describe('index.html rendered text (criterion 6)', () => {
   for (const expected of INDEX_RENDERED_STRINGS) {
     test(`contains ${JSON.stringify(expected)}`, () => {
@@ -94,25 +102,12 @@ describe('language marking (criterion 7)', () => {
 
   for (const expected of INDEX_JAPANESE_STRINGS) {
     test(`index.html: ${expected} sits inside an <rt> whose nearest lang is ${READING_LANGUAGE}`, () => {
-      const holders = deepestElementsContaining(loadHtml('index.html').root, expected);
-      assert.ok(holders.length > 0, 'string not found in the body');
-      const wrong = holders
-        .filter((holder) => nearestLang(holder) !== READING_LANGUAGE || !insideTag(holder, 'rt'))
-        .map(
-          (holder) =>
-            `${describeElement(holder)} has nearest lang ${JSON.stringify(nearestLang(holder))}, inside <rt>: ${insideTag(holder, 'rt')}`,
-        );
-      assert.deepEqual(wrong, []);
+      assert.deepEqual(wrongLang(loadHtml('index.html'), expected, { inRt: true }), []);
     });
   }
 
   test(`404.html: ${NOT_FOUND_JAPANESE} sits in an element whose nearest lang is ${READING_LANGUAGE}`, () => {
-    const holders = deepestElementsContaining(loadHtml('404.html').root, NOT_FOUND_JAPANESE);
-    assert.ok(holders.length > 0, 'string not found in the body');
-    const wrong = holders
-      .filter((holder) => nearestLang(holder) !== READING_LANGUAGE)
-      .map((holder) => `${describeElement(holder)} has nearest lang ${JSON.stringify(nearestLang(holder))}`);
-    assert.deepEqual(wrong, []);
+    assert.deepEqual(wrongLang(loadHtml('404.html'), NOT_FOUND_JAPANESE), []);
   });
 
   test('the <h1> of index.html contains Marko and Leinikka', () => {

@@ -132,12 +132,12 @@ function wordmarkInfo(name) {
   const face = doc.rules.find(
     (rule) => rule.atRule === 'font-face' && rule.declarations.some((d) => /data:/i.test(d.value)),
   );
-  if (!face) return { vcardHref: VCARD_HREF };
+  if (!face) return {};
   const family = face.declarations.find((d) => d.property === 'font-family')?.value.replace(/^["']|["']$/g, '');
   const user = doc.rules.find(
     (rule) => !rule.atRule && rule.declarations.some((d) => d.value.toLowerCase().includes(family.toLowerCase())),
   );
-  return { family, wordmarkSelector: user?.selector, vcardHref: VCARD_HREF };
+  return { family, wordmarkSelector: user?.selector };
 }
 
 describe('rendering in headless Chromium with mobile emulation', () => {
@@ -171,7 +171,7 @@ describe('rendering in headless Chromium with mobile emulation', () => {
           const page = await openPage(browser, `${server.origin}${PAGES[name]}`, { width, reducedMotion });
           try {
             if (reducedMotion) return await page.evaluate(measureMotion);
-            const measured = await page.evaluate(measurePage, wordmarkInfo(name));
+            const measured = await page.evaluate(measurePage, { ...wordmarkInfo(name), vcardHref: VCARD_HREF });
             return { ...measured, requests: page.requests, failures: page.failures, issues: page.issues, consoleErrors: page.consoleErrors };
           } finally {
             await page.close();
