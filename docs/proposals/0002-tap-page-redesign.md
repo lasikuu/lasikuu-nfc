@@ -37,8 +37,8 @@ In order:
 1. **Top bar:** the LASIKUU mark (inline SVG) and the Oxanium wordmark `LASIKUU` with the reading ラシクウ; on the
    right, `Software Solutions`.
 2. **Hero:** the rendered moon (inline SVG, decorative); `<h1>` `Marko Leinikka` with readings マルコ and レイニッカ;
-   `Founder, LASIKUU`; the location `Kyoto, Japan / Helsinki, Finland` with the reading 京都 over Kyoto, Helsinki
-   shown as the secondary location; the primary action `Save contact` linking to `/marko-leinikka.vcf`.
+   `Founder, LASIKUU`; the location `Kyoto, Japan / Helsinki, Finland` with the reading 京都 over Kyoto, both
+   in the same muted tone; the primary action `Save contact` linking to `/marko-leinikka.vcf`.
 3. **01 Reach:** Email `contact@lasikuu.jp`, LinkedIn `marko-leinikka`, GitHub `CrescentKohana`, Telegram `@lasikuu`,
    in that order, each a full-width row link with a small stroke icon (Lucide, ISC).
 4. **02 Studio:** `Solving complex challenges with tailored software solutions.` as the section's statement, then
