@@ -37,7 +37,7 @@ In order:
 1. **Top bar:** the LASIKUU mark (inline SVG) and the Oxanium wordmark `LASIKUU` with the reading ラシクウ; on the
    right, `Software Solutions`.
 2. **Hero:** the rendered moon (inline SVG, decorative); `<h1>` `Marko Leinikka` with readings マルコ and レイニッカ;
-   `Founder, LASIKUU`, then a quieter line `Forward-deployed engineer`; the location `Kyoto, Japan / Helsinki, Finland` with the readings 京都 and ヘルシンキ, Helsinki
+   `Founder, LASIKUU`, then a quieter line `Forward-deployed engineer`; the location `Kyoto, Japan / Helsinki, Finland` with the reading 京都 over Kyoto, Helsinki
    shown as the secondary location; the primary action `Save contact` linking to `/marko-leinikka.vcf`.
 3. **01 Reach:** Email `contact@lasikuu.jp`, LinkedIn `marko-leinikka`, GitHub `CrescentKohana`, Telegram `@lasikuu`,
    in that order, each a full-width row link with a small stroke icon (Lucide, ISC).
@@ -45,7 +45,9 @@ In order:
    `Independent software studio based in Kyoto, Japan.`, `consult · design · develop · support`, a Languages row
    (`English, Japanese, Finnish`), and a row link to lasikuu.jp.
 5. **03 Record:** `Kyoto University` (京都大学), `Special Auditor`; `University of Helsinki` (ヘルシンキ大学),
-   `Computer Science`; then, smaller and quieter, Certifications: JLPT N1, AWS Certified Security – Specialty,
+   `Computer Science`; a speaking entry, `AWS Amplify Conference 2026` linking to
+   `https://aws-amplify-jp.github.io/conference/2026/`, with the talk title in English (`Keeping the “why” with ADRs:
+   a pharmacy web questionnaire built on AWS Amplify`) and the key `Speaker`; then, smaller and quieter, Certifications: JLPT N1, AWS Certified Security – Specialty,
    AWS Certified Solutions Architect – Associate, AWS Certified Developer – Associate, AWS Certified AI Business
    Strategist.
 6. **Close:** `Let's connect.` with a second link to `mailto:contact@lasikuu.jp`.

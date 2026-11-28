@@ -90,6 +90,14 @@ export const PALETTE = {
 export const PAGE_LANGUAGE = 'en';
 export const READING_LANGUAGE = 'ja';
 
+export const CERTIFICATIONS = [
+  'JLPT N1',
+  'AWS Certified Security \u2013 Specialty',
+  'AWS Certified Solutions Architect \u2013 Associate',
+  'AWS Certified Developer \u2013 Associate',
+  'AWS Certified AI Business Strategist',
+];
+
 export const INDEX_RENDERED_STRINGS = [
   'LASIKUU',
   'ラシクウ',
@@ -127,6 +135,12 @@ export const INDEX_RENDERED_STRINGS = [
   "Let's connect.",
   '© LASIKUU',
   '35.0116°N 135.7681°E',
+  'Helsinki',
+  'Finland',
+  'Languages',
+  'English, Japanese, Finnish',
+  'Certifications',
+  ...CERTIFICATIONS,
 ];
 
 export const INDEX_MARKERS_IN_ORDER = [
@@ -140,7 +154,31 @@ export const INDEX_MARKERS_IN_ORDER = [
   '35.0116°N',
 ];
 
-export const INDEX_FORBIDDEN_STRINGS = ['Glass Moon', 'ガラスの月', 'LINE', 'chan struct'];
+export const INDEX_FORBIDDEN_STRINGS = ['Glass Moon', 'ガラスの月', 'LINE', 'chan struct', 'CEO, LASIKUU'];
+
+export const INDEX_CONTENT_ORDER = [
+  'Leinikka',
+  'Founder, LASIKUU',
+  'Forward-deployed engineer',
+  'Kyoto',
+  'Helsinki',
+  'Finland',
+  'Save contact',
+  'Reach',
+  'Studio',
+  'Languages',
+  'English, Japanese, Finnish',
+  'Record',
+  'University of Helsinki',
+  'Computer Science',
+  'Certifications',
+  ...CERTIFICATIONS,
+  "Let's connect.",
+];
+
+export const LOCATION_READINGS = ['京都'];
+export const LANGUAGES_STRINGS = { label: 'Languages', value: 'English, Japanese, Finnish' };
+export const STUDIO_LINK_HREF = 'https://lasikuu.jp/?utm_source=tap&utm_medium=nfc';
 
 export const VCARD_HREF = '/marko-leinikka.vcf';
 
