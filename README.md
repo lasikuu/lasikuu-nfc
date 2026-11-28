@@ -25,7 +25,7 @@ Configured by hand (ADR 0003). This section is the source of truth: change it to
 
 | Setting | Value |
 |---|---|
-| Project name | `lasikuu-tap` |
+| Project name | `lasikuu-nfc` |
 | Source | Connect to Git, GitHub repository of this project |
 | Production branch | `main` |
 | Framework preset | None |
@@ -34,11 +34,14 @@ Configured by hand (ADR 0003). This section is the source of truth: change it to
 | Web Analytics | off (it injects JavaScript) |
 | Custom domain | `tap.lasikuu.jp` |
 
+The proposal's Delivery order names the project `lasikuu-tap`; the project was created as `lasikuu-nfc`, and
+`lasikuu-tap.pages.dev` does not belong to it.
+
 ## DNS: Hurricane Electric (`lasikuu.jp` zone)
 
 | Name | Type | Target | TTL |
 |---|---|---|---|
-| `tap.lasikuu.jp` | CNAME | `lasikuu-tap.pages.dev` | 300 at creation, raised to 3600 once the domain is active in Pages |
+| `tap.lasikuu.jp` | CNAME | `lasikuu-nfc.pages.dev` | 300 at creation, raised to 3600 once the domain is active in Pages |
 
 Order matters: attach `tap.lasikuu.jp` as a custom domain in the Pages project first, then create the CNAME.
 Pages validates the domain through that record.

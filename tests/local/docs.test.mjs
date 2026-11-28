@@ -12,8 +12,8 @@ const prose = (text) =>
     .replace(/\s+/g, ' ');
 
 const README_FACTS = {
-  'Pages project is named lasikuu-tap':
-    /project(?: name)?\W*(?:(?:is|called|named) )?lasikuu-tap(?![.\w-])|lasikuu-tap(?![.\w-]) (?:pages )?project/,
+  'Pages project is named lasikuu-nfc':
+    /project(?: name)?\W*(?:(?:is|called|named) )?lasikuu-nfc(?![.\w-])|lasikuu-nfc(?![.\w-]) (?:pages )?project/,
   'production branch is main': /production branch\W*(?:(?:is|=) ?)?main\b/,
   'framework preset is None': /framework preset\W*(?:(?:is|=) ?)?none\b/,
   'build command is empty':
@@ -23,7 +23,7 @@ const README_FACTS = {
     /web analytics[^.\n]{0,40}\b(?:off|disabled)\b|\b(?:disable|disabled|turn(?:ed)? off|keep off|off)\b[^.\n]{0,20}web analytics/,
   'custom domain is tap.lasikuu.jp':
     /custom domain[\s\S]{0,80}tap\.lasikuu\.jp|tap\.lasikuu\.jp[\s\S]{0,80}custom domain/,
-  'HE.net CNAME targets lasikuu-tap.pages.dev': /cname[\s\S]{0,120}lasikuu-tap\.pages\.dev/,
+  'HE.net CNAME targets lasikuu-nfc.pages.dev': /cname[\s\S]{0,120}lasikuu-nfc\.pages\.dev/,
   'final TTL is 3600': /ttl[\s\S]{0,200}3600|3600[\s\S]{0,200}ttl/,
 };
 
