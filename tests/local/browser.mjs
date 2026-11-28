@@ -13,6 +13,7 @@ const CONTENT_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.vcf': 'text/plain; charset=utf-8',
+  '.woff2': 'font/woff2',
 };
 
 function parseHeadersFile(text) {
@@ -207,7 +208,7 @@ export async function launchChromium() {
   return { cdp, close };
 }
 
-export async function openPage(browser, url, { width, height = 844 }) {
+export async function openPage(browser, url, { width, height = 844, reducedMotion = false }) {
   const { cdp } = browser;
   const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
@@ -239,6 +240,9 @@ export async function openPage(browser, url, { width, height = 844 }) {
   for (const domain of ['Page', 'Network', 'Audits', 'Log', 'Runtime']) await send(`${domain}.enable`);
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: true });
   await send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  if (reducedMotion) {
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  }
   await send('Page.navigate', { url });
   let loadTimer;
   const loadTimeout = new Promise((_, reject) => {

@@ -1,68 +1,100 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1424">
   <title>404 · LASIKUU</title>
   <link rel="icon" href="/favicon.svg">
   <style>
+    @font-face { font-family: Geist; font-weight: 400; font-display: swap; src: url("/fonts/geist-400.woff2") format("woff2"); }
+    @font-face { font-family: Geist; font-weight: 700; font-display: swap; src: url("/fonts/geist-700.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 500; font-display: swap; src: url("/fonts/geist-mono-500.woff2") format("woff2"); }
+
     :root {
       color-scheme: dark;
-      --ink-800: oklch(0.21 0.02 255);
-      --ink-900: oklch(0.17 0.018 255);
-      --ink-700: oklch(0.30 0.02 255);
+      --ink-950: oklch(0.13 0.03 262);
+      --ink-900: oklch(0.16 0.035 260);
+      --ink-800: oklch(0.21 0.035 258);
+      --ink-700: oklch(0.31 0.035 258);
       --moon: oklch(0.86 0.06 245);
       --moon-bright: oklch(0.94 0.04 240);
+      --moon-dim: oklch(0.55 0.1 255);
       --text: oklch(0.95 0.01 250);
-      --text-muted: oklch(0.72 0.015 250);
+      --text-muted: oklch(0.76 0.02 250);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * { box-sizing: border-box; }
 
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; background: var(--ink-950); }
 
     body {
-      max-width: 32rem;
-      margin: 0 auto;
-      padding: 4rem 1rem 2rem;
-      background: var(--ink-800);
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 3rem clamp(1.25rem, 5vw, 2.5rem);
+      background-color: var(--ink-900);
+      background-image:
+        radial-gradient(90% 50% at 50% 0%, oklch(0.34 0.07 252 / 0.45), transparent 65%),
+        linear-gradient(180deg, var(--ink-900) 30%, var(--ink-950));
       color: var(--text);
-      font: 1rem/1.6 system-ui, -apple-system, "Hiragino Sans", "Noto Sans CJK JP", Roboto, sans-serif;
-      overflow-wrap: anywhere;
-      text-align: center;
+      font: 400 1rem/1.6 Geist, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
     }
 
-    h1, p { margin: 0; }
-    h1 { font-size: 1.5rem; font-weight: 400; }
-    p { color: var(--text-muted); }
+    ::selection { background: oklch(0.86 0.06 245 / 0.28); color: var(--moon-bright); }
 
-    .btn {
+    main { display: grid; justify-items: center; gap: 1.5rem; width: 100%; max-width: 26rem; text-align: center; }
+    h1, p { margin: 0; }
+
+    .moon { display: block; width: 9rem; height: 9rem; overflow: visible; }
+
+    h1 { font-size: clamp(2rem, 9vw, 2.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+    .reading { margin-top: -0.75rem; font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--text-muted); }
+
+    .home {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
       min-height: 3.5rem;
-      margin-top: 2.5rem;
-      padding: 0.5rem 1rem;
-      border-radius: 0.5rem;
+      margin-top: 0.5rem;
+      padding: 0 1.25rem;
+      border-radius: 0.3rem;
       background: var(--moon);
-      color: var(--ink-900);
-      font-size: 1.125rem;
-      font-weight: 600;
-      line-height: 1.3;
+      color: var(--ink-950);
+      font: 500 0.875rem/1 "Geist Mono", ui-monospace, Menlo, monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 12px 32px -14px oklch(0.86 0.06 245 / 0.6);
+      transition: background 0.25s var(--ease), box-shadow 0.25s var(--ease);
     }
-    .btn:hover { background: var(--moon-bright); }
-    .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+    .home svg { width: 1rem; height: 1rem; }
+    .home:active { background: var(--moon-bright); }
+    @media (hover: hover) {
+      .home:hover { background: var(--moon-bright); box-shadow: 0 0 0 1px var(--moon-bright) inset, 0 14px 40px -12px oklch(0.86 0.06 245 / 0.75); }
+    }
+    .home:focus-visible { outline: 2px solid var(--moon-bright); outline-offset: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .home { transition: none; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>ページが見つかりません</h1>
-    <p lang="en">Page not found</p>
-    <a class="btn" href="/">
-      <span>トップへ戻る</span>
-      <span lang="en">Back to home</span>
+    <svg class="moon new" viewBox="-110 -110 220 220" aria-hidden="true" focusable="false"><defs><radialGradient id="m-limb"><stop offset=".74" stop-color="oklch(0.4 0.04 260 / 0)"/><stop offset="1" stop-color="oklch(0.34 0.04 262 / 0.6)"/></radialGradient><radialGradient id="m-bowld" cx="39.08%" cy="39.08%" r="58%"><stop offset="0" stop-color="oklch(0.14 0.018 264 / 0.5)"/><stop offset=".65" stop-color="oklch(0.2 0.02 262 / 0.2)"/><stop offset="1" stop-color="oklch(0.26 0.022 260 / 0)"/></radialGradient><radialGradient id="m-mared"><stop offset="0" stop-color="oklch(0.16 0.018 264 / 0.6)"/><stop offset=".7" stop-color="oklch(0.2 0.02 262 / 0.3)"/><stop offset="1" stop-color="oklch(0.24 0.022 260 / 0)"/></radialGradient><radialGradient id="m-earth" cx="40%" cy="36%" r="80%"><stop offset="0" stop-color="oklch(0.32 0.026 254 / 0.88)"/><stop offset=".6" stop-color="oklch(0.25 0.022 260 / 0.82)"/><stop offset="1" stop-color="oklch(0.2 0.02 264 / 0.78)"/></radialGradient><filter id="m-blur" color-interpolation-filters="sRGB" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter><filter id="m-soft" color-interpolation-filters="sRGB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.4"/></filter><clipPath id="m-disc"><circle r="100"/></clipPath><clipPath id="m-out"><path clip-rule="evenodd" d="M-110-110H110V110H-110ZM100 0A100 100 0 1 0-100 0A100 100 0 1 0 100 0Z"/></clipPath></defs><g clip-path="url(#m-disc)"><circle r="100" fill="oklch(0.19 0.02 260)"/><circle r="100" fill="url(#m-earth)"/><g opacity=".6"><g filter="url(#m-blur)"><ellipse cx="-26" cy="-24" rx="34" ry="28" transform="rotate(-18 -26 -24)" fill="url(#m-mared)" opacity="1"/><ellipse cx="30" cy="18" rx="30" ry="36" transform="rotate(12 30 18)" fill="url(#m-mared)" opacity="0.9"/><ellipse cx="-4" cy="46" rx="26" ry="18" transform="rotate(6 -4 46)" fill="url(#m-mared)" opacity="0.8"/><ellipse cx="44" cy="-30" rx="18" ry="16" fill="url(#m-mared)" opacity="0.7"/></g><g fill="none" filter="url(#m-soft)"><circle cx="14" cy="-8" r="12.35" fill="url(#m-bowld)"/><circle cx="13.21" cy="-8.79" r="12.48" stroke="oklch(0.46 0.03 252)" stroke-width="0.91" opacity="0.11"/><circle cx="14.79" cy="-7.21" r="10.4" stroke="oklch(0.13 0.018 264)" stroke-width="1.56" opacity="0.27"/><circle cx="-46" cy="14" r="9.5" fill="url(#m-bowld)"/><circle cx="-46.64" cy="13.36" r="9.6" stroke="oklch(0.46 0.03 252)" stroke-width="0.7" opacity="0.12"/><circle cx="-45.36" cy="14.64" r="8" stroke="oklch(0.13 0.018 264)" stroke-width="1.2" opacity="0.29"/><circle cx="50" cy="40" r="7.6" fill="url(#m-bowld)"/><circle cx="49.46" cy="39.46" r="7.68" stroke="oklch(0.46 0.03 252)" stroke-width="0.6" opacity="0.13"/><circle cx="50.54" cy="40.54" r="6.4" stroke="oklch(0.13 0.018 264)" stroke-width="0.96" opacity="0.31"/><circle cx="-34" cy="-54" r="6.65" fill="url(#m-bowld)"/><circle cx="-34.48" cy="-54.48" r="6.72" stroke="oklch(0.46 0.03 252)" stroke-width="0.6" opacity="0.13"/><circle cx="-33.52" cy="-53.52" r="5.6" stroke="oklch(0.13 0.018 264)" stroke-width="0.84" opacity="0.31"/><circle cx="24" cy="56" r="5.7" fill="url(#m-bowld)"/><circle cx="23.61" cy="55.61" r="5.76" stroke="oklch(0.46 0.03 252)" stroke-width="0.6" opacity="0.12"/><circle cx="24.39" cy="56.39" r="4.8" stroke="oklch(0.13 0.018 264)" stroke-width="0.8" opacity="0.29"/></g></g><circle r="100" fill="url(#m-limb)"/><circle r="100" fill="url(#m-limb)"/></g><g clip-path="url(#m-out)"><circle r="100.4" fill="none" stroke="oklch(0.9 0.04 244)" stroke-width=".8" opacity=".3"/></g></svg>
+    <h1>Page not found</h1>
+    <p class="reading" lang="ja">ページが見つかりません</p>
+    <a class="home" href="/">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12.5 8h-9M7 4.5 3.5 8 7 11.5"/></svg>
+      Back to the card
     </a>
   </main>
 </body>

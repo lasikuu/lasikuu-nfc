@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { GLOBAL_HEADERS, VCARD_CONTENT_TYPE } from '../local/spec.mjs';
+import { FONT_FILES, GLOBAL_HEADERS, VCARD_CONTENT_TYPE, WOFF2_CONTENT_TYPE } from '../local/spec.mjs';
 import { readPublic } from '../local/site.mjs';
 
 const BASE = new URL(process.env.TAP_BASE_URL ?? 'https://tap.lasikuu.jp');
@@ -61,6 +61,19 @@ describe(`deployed site ${BASE.origin} (criteria 14-17)`, () => {
           assert.equal(response.headers.get(name), expected);
         });
       }
+    }
+
+    test('GET /fonts/geist-400.woff2 returns 200 with Content-Type font/woff2', async () => {
+      const { response } = await get(at('/fonts/geist-400.woff2'));
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get('content-type'), WOFF2_CONTENT_TYPE);
+    });
+
+    for (const font of FONT_FILES) {
+      test(`GET /${font} is served byte for byte as public/${font}`, async () => {
+        const { body } = await get(at(`/${font}`));
+        assert.ok(body.equals(readPublic(font)), `deployed ${font} differs from the repository file`);
+      });
     }
   });
 

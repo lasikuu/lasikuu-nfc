@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { HEADERS_FILE, PUBLIC_FILES, REDIRECTS_FALLBACK, VCARD_LINES } from './spec.mjs';
+import {
+  FONT_DIRECTORY,
+  FONT_FILES,
+  HEADERS_FILE,
+  MAX_FONT_BYTES,
+  PUBLIC_FILES,
+  REDIRECTS_FALLBACK,
+  VCARD_LINES,
+  WOFF2_MAGIC,
+} from './spec.mjs';
 import { decodeUtf8Strict, listPublic, readPublic } from './site.mjs';
 
 const MAX_PHYSICAL_LINE_OCTETS = 75;
@@ -19,13 +28,24 @@ function physicalLines(bytes) {
 }
 
 describe('public/ contents (criterion 1)', () => {
-  test('contains exactly the five specified files and no directories', () => {
+  test('contains exactly the specified files and only the fonts/ directory', () => {
     const entries = listPublic();
     const directories = entries.filter((entry) => !entry.isFile).map((entry) => entry.name);
-    assert.deepEqual(directories, [], 'public/ must not contain directories');
-    const names = entries.map((entry) => entry.name).filter((name) => name !== '_redirects');
-    assert.deepEqual(names, PUBLIC_FILES);
+    assert.deepEqual(directories, [FONT_DIRECTORY]);
+    const files = entries.filter((entry) => entry.isFile).map((entry) => entry.name);
+    assert.deepEqual(
+      files.filter((name) => name !== '_redirects'),
+      [...PUBLIC_FILES].sort(),
+    );
   });
+
+  for (const font of FONT_FILES) {
+    test(`${font} is a WOFF2 file of at most ${MAX_FONT_BYTES} bytes`, () => {
+      const bytes = readPublic(font);
+      assert.equal(bytes.subarray(0, 4).toString('latin1'), WOFF2_MAGIC, 'file does not start with wOF2');
+      assert.ok(bytes.length <= MAX_FONT_BYTES, `${bytes.length} bytes exceeds ${MAX_FONT_BYTES}`);
+    });
+  }
 
   test('a _redirects file is only the documented temporary content fallback', (t) => {
     const present = listPublic().some((entry) => entry.name === '_redirects');

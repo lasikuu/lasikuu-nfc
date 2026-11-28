@@ -144,6 +144,17 @@ Expected result: on the iPhone the contact import sheet opens showing Marko Lein
 no download prompt. On the Pixel the `.vcf` downloads, and opening it offers to add the contact. The
 LinkedIn and GitHub profiles may be missing on Android; that is accepted.
 
+While on the page, on both phones:
+
+1. Press and hold a Reach row (for example LinkedIn), then release outside it so it does not navigate.
+2. Do the same on "Save contact".
+3. Let the moon's entrance finish, then watch it for ten seconds.
+
+Expected result: each press shows the pressed style (the row's value or the button lightens) with no grey
+tap-highlight box; after returning from a link no row stays highlighted; the moon rises once with no stars
+showing through it, then breathes slowly. With Reduce Motion on (iOS Accessibility), the moon is still.
+If the pressed style does not show on iOS, the page still works; record it.
+
 ## M-22: Tag content (criterion 22)
 
 Why not automated: it reads a physical NTAG215 sticker through a phone's NFC radio.
