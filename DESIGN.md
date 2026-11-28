@@ -140,7 +140,7 @@ that reads as data. Japanese readings fall back to the platform's Japanese face.
 - **Headline** (600, clamp(1.5rem, 6.6vw, 2.125rem), 1.18): the studio statement.
 - **Body** (400, 1rem, 1.6): values in rows and supporting copy, measure capped at 34rem; the role line is 1.1875rem.
 - **Label** (Geist Mono 500, 0.6875rem to 0.875rem, 0.1em to 0.18em, uppercase): section headings, row keys, the
-  top-bar tag, buttons, footer. Tabular numerals.
+  top-bar tag, buttons, footer. Tabular numerals. A quieter body line under the role spells out "Forward-deployed engineer".
 - **Reading** (0.6875rem, or 0.75rem over the name, muted): Japanese ruby over proper nouns only.
 
 ### Named Rules

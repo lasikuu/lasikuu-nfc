@@ -4,7 +4,8 @@
 written spec awaits his acceptance.
 **Date:** 2026-11-28
 **Amends:** [0001: NFC tap contact page](0001-nfc-tap-contact-page.md). Everything in 0001 not changed here still holds:
-hosting, DNS, the vCard, the NFC procedure, the deployed and manual criteria.
+hosting, DNS, the vCard (except its title, now `TITLE:Founder & Technical Consultant`), the NFC procedure, the
+deployed and manual criteria.
 
 ## Problem
 
@@ -12,7 +13,7 @@ The first page shipped as a compact bilingual card. Marko wants it redesigned:
 
 - closer to the lasikuu.jp design: lunar, professional, a darker blue;
 - English as the main language, with Japanese only as a small reading over names (like furigana);
-- simple words such as CEO left untranslated;
+- simple words such as Founder left untranslated;
 - the Go snippet, the LINE link and the "Glass Moon" line removed;
 - not stripped down only to save bytes. The one hard limit is no JavaScript.
 
@@ -36,14 +37,17 @@ In order:
 1. **Top bar:** the LASIKUU mark (inline SVG) and the Oxanium wordmark `LASIKUU` with the reading ラシクウ; on the
    right, `Software Solutions`.
 2. **Hero:** the rendered moon (inline SVG, decorative); `<h1>` `Marko Leinikka` with readings マルコ and レイニッカ;
-   `CEO, LASIKUU`; `Kyoto` with the reading 京都; the primary action `Save contact` linking to `/marko-leinikka.vcf`.
+   `Founder, LASIKUU`, then a quieter line `Forward-deployed engineer`; the location `Kyoto, Japan / Helsinki, Finland` with the readings 京都 and ヘルシンキ, Helsinki
+   shown as the secondary location; the primary action `Save contact` linking to `/marko-leinikka.vcf`.
 3. **01 Reach:** Email `contact@lasikuu.jp`, LinkedIn `marko-leinikka`, GitHub `CrescentKohana`, Telegram `@lasikuu`,
-   in that order, each a full-width row link.
+   in that order, each a full-width row link with a small stroke icon (Lucide, ISC).
 4. **02 Studio:** `Solving complex challenges with tailored software solutions.` as the section's statement, then
-   `Independent software studio based in Kyoto, Japan.`, `consult · design · develop · support`, and a row link to
-   lasikuu.jp.
+   `Independent software studio based in Kyoto, Japan.`, `consult · design · develop · support`, a Languages row
+   (`English, Japanese, Finnish`), and a row link to lasikuu.jp.
 5. **03 Record:** `Kyoto University` (京都大学), `Special Auditor`; `University of Helsinki` (ヘルシンキ大学),
-   `Computer Science`.
+   `Computer Science`; then, smaller and quieter, Certifications: JLPT N1, AWS Certified Security – Specialty,
+   AWS Certified Solutions Architect – Associate, AWS Certified Developer – Associate, AWS Certified AI Business
+   Strategist.
 6. **Close:** `Let's connect.` with a second link to `mailto:contact@lasikuu.jp`.
 7. **Footer:** `© LASIKUU` and `35.0116°N 135.7681°E`.
 
@@ -69,7 +73,7 @@ Files:
 5. Both HTML files have `<meta charset="utf-8">`, `<meta name="viewport" content="width=device-width,
    initial-scale=1">`, and the titles `Marko Leinikka · LASIKUU` (`index.html`) and `404 · LASIKUU` (`404.html`).
 6. The rendered text of `index.html` (definition as in 0001) contains every one of: `LASIKUU`, `ラシクウ`,
-   `Software Solutions`, `Marko`, `マルコ`, `Leinikka`, `レイニッカ`, `CEO, LASIKUU`, `Kyoto`, `京都`, `Save contact`,
+   `Software Solutions`, `Marko`, `マルコ`, `Leinikka`, `レイニッカ`, `Founder, LASIKUU`, `Forward-deployed engineer`, `Kyoto`, `京都`, `Save contact`,
    `Reach`, `Email`, `contact@lasikuu.jp`, `LinkedIn`, `marko-leinikka`, `GitHub`, `CrescentKohana`, `Telegram`,
    `@lasikuu`, `Studio`, `Independent software studio based in Kyoto, Japan.`, `consult · design · develop · support`,
    `Solving complex challenges with tailored software solutions.`, `lasikuu.jp`, `Record`, `Kyoto University`,

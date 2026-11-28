@@ -36,7 +36,7 @@ sending people to the full marketing site, which is heavy, slow from Japan, and 
 - Small page weight: each HTML file at most 14,000 bytes gzipped.
 - No limit on page weight beyond the existing criteria; the user does not want it minimal only to be smaller.
 - English is the main language, `<html lang="en">`. Japanese appears only as small `lang="ja"` readings over
-  proper nouns, like furigana. Simple words such as CEO stay untranslated.
+  proper nouns, like furigana. Simple words such as Founder stay untranslated.
 - Contact channels: Email, LinkedIn, GitHub, Telegram, plus a link to lasikuu.jp. LINE is no longer offered.
 - Secondary content may be condensed or collapsed. The Go snippet from the card back is no longer required
   as readable code; it may survive only as a large background design element. The "Glass Moon" line is
@@ -51,7 +51,8 @@ sending people to the full marketing site, which is heavy, slow from Japan, and 
 
 ## Evidence on Hand
 
-- The paper business card's copy, reused verbatim: name, title 代表・CEO, 京都・Kyoto, the services line,
+- The paper business card's copy, reused verbatim except the title (代表・CEO on paper; Founder and Forward-deployed engineer on the
+  page, Founder & Technical Consultant in the vCard): name, 京都・Kyoto, the services line,
   the tagline "Solving complex challenges with tailored software solutions." / "Let's connect.", academics.
 - `public/marko-leinikka.vcf`, `public/favicon.svg` and the inline mark.
 - No testimonials, clients or numbers are used on this page.
