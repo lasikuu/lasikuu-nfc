@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Leinikka;Marko;;;
+FN:Marko Leinikka
+X-PHONETIC-LAST-NAME:レイニッカ
+X-PHONETIC-FIRST-NAME:マルコ
+ORG:LASIKUU
+TITLE:CEO
+EMAIL;TYPE=INTERNET,WORK:contact@lasikuu.jp
+URL:https://lasikuu.jp
+ADR;TYPE=WORK:;;;Kyoto;;;Japan
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/marko-leinikka/
+X-SOCIALPROFILE;TYPE=github:https://github.com/CrescentKohana
+END:VCARD
