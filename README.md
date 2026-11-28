@@ -65,7 +65,7 @@ Then base64-encode the resulting `.woff2` into the `data:font/woff2;base64,` URI
 repository). Regenerate them from this repository's root:
 
 ```sh
-U="U+0020-007E,U+00A0,U+00A9,U+00B0,U+00B7,U+2019,U+2192,U+2197"
+U="U+0020-007E,U+00A0,U+00A9,U+00B0,U+00B7,U+2019"
 F="kern,liga,calt,tnum,case"
 pyftsubset ../branding/fonts/geist/Geist-Regular.ttf --unicodes="$U" --layout-features="$F" --flavor=woff2 --output-file=public/fonts/geist-400.woff2
 pyftsubset ../branding/fonts/geist/Geist-SemiBold.ttf --unicodes="$U" --layout-features="$F" --flavor=woff2 --output-file=public/fonts/geist-600.woff2

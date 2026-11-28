@@ -2,7 +2,9 @@
 
 Static contact page for NFC tags, served at `https://tap.lasikuu.jp/`. Design and acceptance criteria:
 `docs/proposals/0001-nfc-tap-contact-page.md`, amended by `docs/proposals/0002-tap-page-redesign.md`.
-Decisions: `docs/decisions/`. Product context: `PRODUCT.md`; visual system: `DESIGN.md`.
+Decisions: `docs/decisions/`. Product context: `PRODUCT.md`; visual system: `DESIGN.md`. The tracked files in
+`.impeccable/` (`config.json`, `design.json`, `surfaces/`) are the Impeccable design skill's project state, kept in
+step with `DESIGN.md` when the design changes; nothing in `public/` or the tests reads them.
 
 ## Hard rules
 

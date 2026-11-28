@@ -39,8 +39,9 @@ In order:
    `CEO, LASIKUU`; `Kyoto` with the reading 京都; the primary action `Save contact` linking to `/marko-leinikka.vcf`.
 3. **01 Reach:** Email `contact@lasikuu.jp`, LinkedIn `marko-leinikka`, GitHub `CrescentKohana`, Telegram `@lasikuu`,
    in that order, each a full-width row link.
-4. **02 Studio:** `Independent software studio based in Kyoto, Japan.`, `consult · design · develop · support`,
-   `Solving complex challenges with tailored software solutions.`, and a row link to lasikuu.jp.
+4. **02 Studio:** `Solving complex challenges with tailored software solutions.` as the section's statement, then
+   `Independent software studio based in Kyoto, Japan.`, `consult · design · develop · support`, and a row link to
+   lasikuu.jp.
 5. **03 Record:** `Kyoto University` (京都大学), `Special Auditor`; `University of Helsinki` (ヘルシンキ大学),
    `Computer Science`.
 6. **Close:** `Let's connect.` with a second link to `mailto:contact@lasikuu.jp`.

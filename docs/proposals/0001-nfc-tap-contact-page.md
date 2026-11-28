@@ -294,6 +294,8 @@ END:VCARD
 
 ### Headers (`public/_headers`, literal)
 
+Amended by proposal 0002: the CSP now has `font-src 'self' data:` for the self-hosted Geist fonts.
+
 ```
 /*
   Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
