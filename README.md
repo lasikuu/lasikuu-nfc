@@ -65,7 +65,7 @@ Then base64-encode the resulting `.woff2` into the `data:font/woff2;base64,` URI
 repository). Regenerate them from this repository's root:
 
 ```sh
-U="U+0020-007E,U+00A0,U+00A9,U+00B0,U+00B7,U+2019"
+U="U+0020-007E,U+00A0,U+00A9,U+00B0,U+00B7,U+2013,U+2019,U+201C,U+201D"
 F="kern,liga,calt,tnum,case"
 pyftsubset ../branding/fonts/geist/Geist-Regular.ttf --unicodes="$U" --layout-features="$F" --flavor=woff2 --output-file=public/fonts/geist-400.woff2
 pyftsubset ../branding/fonts/geist/Geist-SemiBold.ttf --unicodes="$U" --layout-features="$F" --flavor=woff2 --output-file=public/fonts/geist-600.woff2
@@ -96,7 +96,7 @@ the attempt limit (AUTHLIM) disabled, so failed guesses by strangers cannot perm
 
 ## Licence
 
-This repository is released under the MIT License (`LICENSE`), with three exceptions:
+This repository is released under the MIT License (`LICENSE`), with four exceptions:
 
 - `public/favicon.svg` and the inline SVG mark in `public/index.html` are the LASIKUU logo. They are proprietary
   to LASIKUU and excluded from the MIT License.
@@ -104,6 +104,9 @@ This repository is released under the MIT License (`LICENSE`), with three except
   authors, not under the MIT License.
 - The Geist and Geist Mono subsets in `public/fonts/` are licensed under the SIL Open Font License 1.1 by their
   authors, not under the MIT License.
+- The mail, LinkedIn, GitHub, send, globe and languages icon paths in `public/index.html` come from Lucide
+  (https://lucide.dev), under the ISC License: Copyright (c) Lucide Contributors 2022. Portions derived from
+  Feather are under the MIT License: Copyright (c) 2013-2022 Cole Bemis.
 
 ## Docs
 

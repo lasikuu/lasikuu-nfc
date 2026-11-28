@@ -92,7 +92,7 @@
       letter-spacing: 0.08em;
       color: var(--text-muted);
       ruby-align: start;
-      text-align: start;
+      text-align: left;
       padding-bottom: 0.3em;
     }
 
@@ -219,7 +219,7 @@
 
     .row {
       display: grid;
-      grid-template-columns: 6rem minmax(0, 1fr) auto;
+      grid-template-columns: 6.25rem minmax(0, 1fr) auto;
       align-items: center;
       gap: 0.625rem;
       min-height: 3.5rem;
@@ -276,6 +276,9 @@
     @media (max-width: 22rem) {
       .record > li { flex-direction: column; align-items: flex-start; }
       .talk a { flex: none; }
+    }
+    @media (max-width: 24rem) {
+      .place .sep { display: none; }
     }
 
     .close {
@@ -362,7 +365,7 @@
       <h1 id="name"><ruby>Marko<rt lang="ja">マルコ</rt></ruby> <ruby>Leinikka<rt lang="ja">レイニッカ</rt></ruby></h1>
       <p class="role">Founder, LASIKUU</p>
       <p class="role-alt">Forward-deployed engineer</p>
-      <p class="place"><span><ruby>Kyoto<rt lang="ja">京都</rt></ruby>, Japan</span><span class="alt">/ Helsinki, Finland</span></p>
+      <p class="place"><span><ruby>Kyoto<rt lang="ja">京都</rt></ruby>, Japan</span><span class="alt"><span class="sep">/ </span>Helsinki, Finland</span></p>
       <a class="save" href="/marko-leinikka.vcf">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="8" cy="6.5" r="3.25"/><path d="M2 17.5c0-3.3 2.7-5.5 6-5.5 1.6 0 3 .5 4.1 1.3M15.5 11v6M12.5 14h6"/></svg>
         <span>Save contact</span>

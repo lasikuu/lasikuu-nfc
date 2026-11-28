@@ -59,7 +59,7 @@
       "refersTo": "ledger-row",
       "description": "A fact as a ruled row: mono key, value, arrow.",
       "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-key\">Email</span><span class=\"ds-val\">contact@lasikuu.jp</span><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M4.5 11.5 11.5 4.5M6 4.5h5.5V10\"/></svg></a>",
-      "css": ".ds-row { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; min-height: 3.5rem; border-bottom: 1px solid oklch(0.31 0.035 258); color: oklch(0.95 0.01 250); font: 400 1rem/1.6 Geist, system-ui, sans-serif; text-decoration: none; transition: border-color 0.25s; } .ds-key { font: 500 0.6875rem/1 'Geist Mono', ui-monospace, Menlo, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(0.76 0.02 250); } .ds-row svg { width: 1rem; height: 1rem; color: oklch(0.86 0.06 245); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-row:hover { border-color: oklch(0.55 0.1 255); } .ds-row:hover .ds-val { color: oklch(0.94 0.04 240); } .ds-row:hover svg { transform: translate(2px, -2px); } .ds-row:focus-visible { outline: 2px solid oklch(0.86 0.06 245); outline-offset: 3px; }"
+      "css": ".ds-row { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr) auto; align-items: center; gap: 0.625rem; min-height: 3.5rem; border-bottom: 1px solid oklch(0.31 0.035 258); color: oklch(0.95 0.01 250); font: 400 1rem/1.6 Geist, system-ui, sans-serif; text-decoration: none; transition: border-color 0.25s; } .ds-key { font: 500 0.6875rem/1 'Geist Mono', ui-monospace, Menlo, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(0.76 0.02 250); } .ds-row svg { width: 1rem; height: 1rem; color: oklch(0.86 0.06 245); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-row:hover { border-color: oklch(0.55 0.1 255); } .ds-row:hover .ds-val { color: oklch(0.94 0.04 240); } .ds-row:hover svg { transform: translate(2px, -2px); } .ds-row:focus-visible { outline: 2px solid oklch(0.86 0.06 245); outline-offset: 3px; }"
     },
     {
       "name": "Section Heading",
@@ -85,7 +85,7 @@
       { "name": "The No Pure Values Rule", "body": "No #000, #fff, black or white anywhere; every neutral is tinted toward hue 250 to 262.", "section": "colors" },
       { "name": "The Reading Rule", "body": "Japanese is never a second line of copy. It is a lang=\"ja\" ruby reading over a proper noun (a name, a place, an institution), small and muted.", "section": "typography" },
       { "name": "The Wordmark Rule", "body": "Oxanium sets the word LASIKUU and nothing else.", "section": "typography" },
-      { "name": "The Ledger Rule", "body": "Every fact is a row: a mono key, a value, an optional arrow, a hairline below. Sections open with a mono index and name in one heading line whose rule runs to the right edge.", "section": "layout" }
+      { "name": "The Ledger Rule", "body": "Every fact is a row: a mono key (with a small stroke icon on contact and studio rows), a value, an optional arrow, a hairline below. Secondary facts, such as certifications, sit as a quieter list inside one row. Sections open with a mono index and name in one heading line whose rule runs to the right edge.", "section": "layout" }
     ],
     "dos": [
       "Do keep text off the moon's lit side; reserve its full height above the name.",

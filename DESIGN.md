@@ -138,10 +138,12 @@ that reads as data. Japanese readings fall back to the platform's Japanese face.
 - **Display** (700, clamp(2.75rem, 12.6vw, 4.25rem), 1.14): the name, and "Let's connect." at a slightly smaller
   clamp.
 - **Headline** (600, clamp(1.5rem, 6.6vw, 2.125rem), 1.18): the studio statement.
-- **Body** (400, 1rem, 1.6): values in rows and supporting copy, measure capped at 34rem; the role line is 1.1875rem.
+- **Body** (400, 1rem, 1.6): values in rows and supporting copy, measure capped at 34rem; the role line is 1.1875rem,
+  with a quieter muted line under it ("Forward-deployed engineer").
 - **Label** (Geist Mono 500, 0.6875rem to 0.875rem, 0.1em to 0.18em, uppercase): section headings, row keys, the
-  top-bar tag, buttons, footer. Tabular numerals. A quieter body line under the role spells out "Forward-deployed engineer".
-- **Reading** (0.6875rem, or 0.75rem over the name, muted): Japanese ruby over proper nouns only.
+  top-bar tag, buttons, footer. Tabular numerals.
+- **Reading** (0.6875rem, or 1rem over the name, muted, left-aligned to the word, 0.3em clear of it): Japanese ruby
+  over proper nouns only.
 
 ### Named Rules
 
@@ -153,14 +155,15 @@ that reads as data. Japanese readings fall back to the platform's Japanese face.
 ## Layout
 
 A single column, max 40rem, with a fluid gutter (clamp(1.25rem, 5vw, 2.5rem)). The hero reserves the moon's full
-height above the name so text never sits on the lit limb; the moon sits top right at about 62vw, partly off the
+height above the name so text never sits on the lit limb; the moon sits top right at clamp(9rem, 43vw, 13rem), partly off the
 edge, clipped by the viewport. Sections follow at clamp(3.75rem, 14vw, 5.5rem). Rows are at least 3.5rem tall. The
 first screen at 390 × 844 always holds the bar, the moon, the name, the role and the primary button. Below 22rem,
 ledger entries with a long key stack the key under the value.
 
 ### Named Rules
 
-**The Ledger Rule.** Every fact is a row: a mono key, a value, an optional arrow, a hairline below. Sections open
+**The Ledger Rule.** Every fact is a row: a mono key (with a small stroke icon on contact and studio rows), a value,
+an optional arrow, a hairline below. Secondary facts, such as certifications, sit as a quieter list inside one row. Sections open
 with a mono index and name in one heading line whose rule runs to the right edge.
 
 ## Elevation & Depth
@@ -192,7 +195,8 @@ Square and ruled. Controls have barely softened corners (0.3rem). Rows and secti
 
 ### Ledger rows
 
-- **Style:** grid of a 4.75rem mono key, a body value, and a moonlight arrow; hairline below.
+- **Style:** grid of a 6.25rem mono key (a 1rem Lucide stroke icon, 1.5 stroke, then the label), a body value, and a
+  moonlight arrow; hairline below.
 - **States:** hover (hover-capable only) brightens the value, tints the rule Dim Moon and nudges the arrow up-right;
   pressed brightens the value; focus uses the shared outline.
 
@@ -206,7 +210,8 @@ reading on the left, a muted mono tag on the right. No links.
 A static SVG port of lasikuu.jp's moon component at phase 0.62 (waning gibbous): spherical shading, soft maria,
 five craters, earthshine on the dark side, a faint limb and a rim glint. Its blur filters use sRGB interpolation.
 It rises once on load (1.8s, expo-out, from 1.5rem lower and 60% brightness) and then breathes (9s); the glow
-breathes with it and a few stars twinkle. The 404 page uses the new moon: the dark face only, with no glint.
+breathes with it for three cycles and a few stars twinkle six times, then both rest, so an open page stops
+repainting. The 404 page uses the new moon: the dark face only, with no glint.
 
 ## Do's and Don'ts
 
